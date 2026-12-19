@@ -2,178 +2,84 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>PS4 14.05 WebKit Entry — v7</title>
+<title>PS4 14.05 WebKit Entry — v8</title>
 <style>
 * { box-sizing: border-box; }
-html, body {
-  margin: 0; padding: 0;
-  background: #0a0e14;
-  color: #c8e0c8;
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 14px;
-  line-height: 1.4;
-}
-body {
-  padding: 12px;
-  min-height: 100vh;
-  background: linear-gradient(180deg, #0a0e14 0%, #141a24 100%);
-}
-.header {
-  display: flex; align-items: center; gap: 12px;
-  padding: 8px 0 12px;
-  border-bottom: 1px solid #1a2a1a;
-  margin-bottom: 14px;
-}
-.logo {
-  width: 36px; height: 36px;
-  background: linear-gradient(135deg, #0f0 0%, #0af 100%);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  color: #000; font-weight: bold; font-size: 18px;
-  flex-shrink: 0;
-}
-.title-block { flex: 1; }
-.title {
-  font-size: 14px; font-weight: bold;
-  color: #a8e0a0; letter-spacing: 1px; margin: 0;
-}
-.subtitle {
-  font-size: 10px; color: #5a7a5a; margin-top: 2px;
-}
-.boot-status {
-  padding: 8px 12px; border-radius: 6px;
-  font-size: 11px; margin-bottom: 12px;
-  background: #1a1f28; color: #808080;
-  border: 1px solid #2a2f38;
-}
-.boot-status.ok { color: #0f0; border-color: #0f0; background: #0a1a0a; }
-.boot-status.err { color: #f44; border-color: #f44; background: #1a0a0a; }
-.current-test {
-  background: #141a24;
-  border: 1px solid #2a3a2a;
-  border-radius: 8px;
-  padding: 10px 14px;
-  margin-bottom: 10px;
-}
-.current-test .label {
-  font-size: 9px; color: #5a7a5a;
-  letter-spacing: 1px; margin-bottom: 4px;
-}
-#id {
-  font-size: 22px; color: #ff0; font-weight: bold;
-  word-break: break-all; text-shadow: 0 0 10px #ff04;
-}
-.progress-bar {
-  height: 8px; background: #1a2a1a; border-radius: 4px;
-  overflow: hidden; margin-bottom: 10px;
-}
-#fill {
-  height: 100%;
-  background: linear-gradient(90deg, #0f0, #0af);
-  width: 0%; transition: width 0.15s;
-}
-.status-row {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 14px; padding: 0 4px;
-}
-#stat { color: #8f8; font-size: 11px; }
-#outcome { font-size: 13px; font-weight: bold; }
-.out-completed { color: #0f0; }
-.out-js_error { color: #fb0; }
-.out-timeout { color: #f80; }
-.out-interrupted { color: #f44; }
-.out-skipped { color: #888; }
-.section-label {
-  font-size: 10px; color: #5a7a5a;
-  letter-spacing: 1px;
-  margin: 14px 0 6px; padding-left: 2px;
-}
-.buttons {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px; margin-bottom: 8px;
-}
-.btn {
-  padding: 14px 10px;
-  background: #1a2a1a;
-  color: #a8e0a0;
-  border: 1px solid #2a4a2a;
-  border-radius: 6px;
-  font-size: 12px;
-  font-family: inherit;
-  font-weight: bold;
-  cursor: pointer;
-  text-align: center;
-  letter-spacing: 0.5px;
-  transition: all 0.15s;
-  min-height: 44px;
-  display: flex; align-items: center; justify-content: center;
-}
-.btn:hover, .btn:active {
-  background: #2a4a2a;
-  border-color: #4a7a4a;
-  color: #fff;
-}
-.btn.primary {
-  background: linear-gradient(135deg, #0f0 0%, #0a5 100%);
-  color: #000;
-  border-color: #0f0;
-  font-size: 14px;
-  grid-column: span 2;
-  min-height: 52px;
-}
-.btn.primary:hover {
-  background: linear-gradient(135deg, #2f2 0%, #1b6 100%);
-}
-.btn.danger { border-color: #a44; color: #f88; }
-.btn.danger:hover { background: #4a2a2a; border-color: #f44; color: #fff; }
-.btn:disabled { opacity: 0.4; cursor: default; }
-.import-row { margin: 8px 0; }
-#import-area {
-  width: 100%; height: 70px;
-  background: #0a0e14; color: #0f0;
-  border: 1px solid #2a4a2a; border-radius: 6px;
-  font-family: inherit; font-size: 10px; padding: 6px;
-  resize: vertical;
-}
-.panel {
-  background: #141a24; color: #c8e0c8;
-  border-left: 3px solid #2a4a2a;
-  padding: 10px 12px; margin: 8px 0; border-radius: 4px;
-  font-size: 11px;
-}
-.panel.ok { background: #0a1a0a; color: #8f8; border-left-color: #0f0; }
-.panel.warn { background: #1a1a0a; color: #fb0; border-left-color: #fb0; }
-.panel b { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.5px; }
-.log-section { margin-top: 14px; }
-#log {
-  background: #000; color: #8f8;
-  border: 1px solid #1a2a1a; border-radius: 6px;
-  padding: 8px; font-size: 10px;
-  max-height: 300px; overflow: auto;
-  white-space: pre-wrap; word-break: break-all; margin: 0;
-}
-#error-box {
-  background: #1a0a0a; color: #f88;
-  border: 1px solid #f44; border-radius: 6px;
-  padding: 10px; margin: 8px 0;
-  font-size: 11px; word-break: break-all;
-}
+html, body { margin:0; padding:0; background:#0a0e14; color:#c8e0c8;
+  font-family:'Courier New',monospace; font-size:14px; line-height:1.4; }
+body { padding:12px; min-height:100vh;
+  background: linear-gradient(180deg,#0a0e14 0%,#141a24 100%); }
+.header { display:flex; align-items:center; padding:8px 0 12px;
+  border-bottom:1px solid #1a2a1a; margin-bottom:12px; }
+.logo { width:36px; height:36px; background:linear-gradient(135deg,#0f0 0%,#0af 100%);
+  border-radius:8px; display:flex; align-items:center; justify-content:center;
+  color:#000; font-weight:bold; font-size:18px; margin-right:10px; }
+.title { font-size:14px; font-weight:bold; color:#a8e0a0; letter-spacing:1px; }
+.subtitle { font-size:10px; color:#5a7a5a; margin-top:2px; }
+#boot-status { padding:10px 12px; border-radius:6px; font-size:11px;
+  margin-bottom:10px; background:#1a1f28; color:#808080; border:1px solid #2a2f38; }
+#boot-status.ok { color:#0f0; border-color:#0f0; background:#0a1a0a; }
+#boot-status.err { color:#f44; border-color:#f44; background:#1a0a0a; }
+.box { background:#141a24; border:1px solid #2a3a2a; border-radius:8px;
+  padding:10px 14px; margin-bottom:10px; }
+.label { font-size:9px; color:#5a7a5a; letter-spacing:1px; margin-bottom:4px; }
+#id { font-size:22px; color:#ff0; font-weight:bold; word-break:break-all; }
+.progress-bar { height:8px; background:#1a2a1a; border-radius:4px;
+  overflow:hidden; margin-bottom:10px; }
+#fill { height:100%; background:linear-gradient(90deg,#0f0,#0af); width:0%; }
+.status-row { display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:12px; padding:0 4px; }
+#stat { color:#8f8; font-size:11px; }
+#outcome { font-size:13px; font-weight:bold; }
+.out-completed { color:#0f0; }
+.out-js_error { color:#fb0; }
+.out-timeout { color:#f80; }
+.out-interrupted { color:#f44; }
+.out-skipped { color:#888; }
+.section-label { font-size:10px; color:#5a7a5a; letter-spacing:1px;
+  margin:12px 0 6px; padding-left:2px; }
+.buttons { display:block; margin-bottom:8px; }
+.btn { display:inline-block; width:48%; margin:0 1% 6px 0; padding:14px 10px;
+  background:#1a2a1a; color:#a8e0a0; border:1px solid #2a4a2a; border-radius:6px;
+  font-size:12px; font-family:inherit; font-weight:bold; cursor:pointer;
+  text-align:center; min-height:44px; vertical-align:top; }
+.btn:hover, .btn:active { background:#2a4a2a; border-color:#4a7a4a; color:#fff; }
+.btn.primary { display:block; width:100%; margin:0 0 6px 0;
+  background:linear-gradient(135deg,#0f0 0%,#0a5 100%); color:#000;
+  border-color:#0f0; font-size:14px; min-height:52px; }
+.btn.danger { border-color:#a44; color:#f88; }
+#import-area { width:100%; height:70px; background:#0a0e14; color:#0f0;
+  border:1px solid #2a4a2a; border-radius:6px; font-family:inherit;
+  font-size:10px; padding:6px; }
+.panel { background:#141a24; color:#c8e0c8; border-left:3px solid #2a4a2a;
+  padding:10px 12px; margin:8px 0; border-radius:4px; font-size:11px; }
+.panel.ok { background:#0a1a0a; color:#8f8; border-left-color:#0f0; }
+.panel.warn { background:#1a1a0a; color:#fb0; border-left-color:#fb0; }
+.panel b { display:block; margin-bottom:4px; font-size:12px; }
+#log { background:#000; color:#8f8; border:1px solid #1a2a1a; border-radius:6px;
+  padding:8px; font-size:10px; max-height:280px; overflow:auto;
+  white-space:pre-wrap; word-break:break-all; margin:0; }
+#error-box { background:#1a0a0a; color:#f88; border:1px solid #f44;
+  border-radius:6px; padding:10px; margin:8px 0; font-size:11px;
+  word-break:break-all; display:none; }
+#features { font-size:10px; color:#8a8; margin:6px 0; }
+.feat-ok { color:#0f0; margin-right:6px; }
+.feat-no { color:#f44; margin-right:6px; }
 </style>
 </head>
 <body>
 
 <div class="header">
   <div class="logo">D</div>
-  <div class="title-block">
-    <div class="title">PS4 14.05 WEBKIT ENTRY</div>
-    <div class="subtitle">v7 · ES5 · stress harness</div>
+  <div>
+    <div class="title">PS4 14.05 WEBKIT ENTRY — v8</div>
+    <div class="subtitle">ES5 · no repeat/filter/map · two scripts</div>
   </div>
 </div>
 
-<div id="boot-status" class="boot-status">Booting...</div>
+<div id="boot-status">Boot 1/2: waiting for script 2...</div>
 
-<div class="current-test">
+<div class="box">
   <div class="label">CURRENT TEST</div>
   <div id="id">—</div>
 </div>
@@ -207,62 +113,82 @@ body {
   <button class="btn" onclick="DS_import()">↓ IMPORT STATE</button>
 </div>
 
-<div class="import-row">
-  <textarea id="import-area" placeholder="Paste state JSON here, then press IMPORT"></textarea>
-</div>
+<textarea id="import-area" placeholder="Paste state JSON here, then press IMPORT"></textarea>
 
-<div id="error-box" style="display:none"></div>
+<div id="box"></div>
+<div id="features"></div>
+<div id="error-box"></div>
 
 <div class="section-label">LOG</div>
-<div class="log-section">
-  <pre id="log"></pre>
-</div>
+<pre id="log"></pre>
 
+<!-- ============================================================ -->
+<!-- SCRIPT 1: bootstrap. runs immediately. sets up error trap.    -->
+<!-- ============================================================ -->
 <script>
-window.onerror = function(msg, src, line, col) {
-  try {
-    var eb = document.getElementById('error-box');
-    eb.style.display = 'block';
-    eb.textContent = 'JS ERROR: ' + msg + ' @ ' + line + ':' + col;
-  } catch (e) {}
-  return false;
-};
+(function() {
+  var eb = document.getElementById('error-box');
+  var bs = document.getElementById('boot-status');
+  var errs = [];
+  function showErr(m) {
+    errs.push(m);
+    if (eb) { eb.style.display = 'block'; eb.textContent = 'ERROR:\n' + errs.join('\n'); }
+    if (bs) { bs.className = 'err'; bs.textContent = 'Boot FAILED: ' + m; }
+  }
+  window.DS_bootError = showErr;
+  window.onerror = function(msg, src, line, col) {
+    showErr(msg + ' @' + line + ':' + col);
+    return true;
+  };
+  // dummy globals — replaced by script 2 if it loads
+  var names = ['DS_start','DS_resume','DS_repro','DS_minimize','DS_reset',
+               'DS_selftest','DS_features','DS_history','DS_export','DS_import'];
+  for (var i = 0; i < names.length; i++) {
+    (function(n) {
+      if (typeof window[n] !== 'function') {
+        window[n] = function() {
+          showErr('button ' + n + ' — script 2 did not load');
+        };
+      }
+    })(names[i]);
+  }
+})();
+</script>
 
+<!-- ============================================================ -->
+<!-- SCRIPT 2: the harness. ES5 only, no repeat/filter/map.       -->
+<!-- ============================================================ -->
+<script>
 (function() {
   'use strict';
 
-  var STORAGE_KEY = 'ps4_web_entry_v7';
+  var STORAGE_KEY = 'ps4_web_entry_v8';
   var TEST_TIMEOUT_MS = 1500;
   var HISTORY_MAX = 5;
 
   var OUTCOMES = {
-    PENDING: 'pending', RUNNING: 'running', COMPLETED: 'completed',
-    JS_ERROR: 'js_error', TIMEOUT: 'timeout', INTERRUPTED: 'interrupted', SKIPPED: 'skipped'
+    PENDING:'pending', RUNNING:'running', COMPLETED:'completed',
+    JS_ERROR:'js_error', TIMEOUT:'timeout', INTERRUPTED:'interrupted',
+    SKIPPED:'skipped'
   };
 
-  function strRepeat(s, n) {
-    var out = '';
-    for (var i = 0; i < n; i++) out += s;
-    return out;
-  }
-  function safeRe(p, flags) {
-    try { return new RegExp(p, flags || ''); } catch (e) { return null; }
-  }
   function $(id) { return document.getElementById(id); }
   function nowMs() { return (new Date()).getTime(); }
+  function strRepeat(s, n) { var o = ''; for (var i = 0; i < n; i++) o += s; return o; }
+  function safeRe(p, f) { try { return new RegExp(p, f || ''); } catch(e) { return null; } }
+  function setText(el, s) { if (el) el.textContent = s; }
+  function clearChildren(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
 
   var $id = $('id'), $stat = $('stat'), $fill = $('fill'), $log = $('log'),
       $outcome = $('outcome'), $box = $('box'), $importArea = $('import-area'),
-      $boot = $('boot-status');
+      $boot = $('boot-status'), $features = $('features');
 
   function log(msg) {
     var d = new Date();
-    var p = function(n) { return n < 10 ? '0' + n : '' + n; };
+    function p(n) { return n < 10 ? '0' + n : '' + n; }
     var ts = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
     if ($log) $log.textContent = '[' + ts + '] ' + msg + '\n' + $log.textContent;
   }
-  function setText(el, s) { if (el) el.textContent = s; }
-  function clearChildren(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
   function showPanel(kind, title, lines) {
     if (!$box) return;
     clearChildren($box);
@@ -280,43 +206,46 @@ window.onerror = function(msg, src, line, col) {
     if ($fill) $fill.style.width = (p * 100).toFixed(1) + '%';
   }
 
+  // ── feature detection (safe on old WebKit) ────────────────
   var features = {
-    Promise: typeof Promise !== 'undefined',
-    Proxy: typeof Proxy !== 'undefined',
-    WebAssembly: typeof WebAssembly !== 'undefined',
-    structuredClone: typeof structuredClone !== 'undefined',
-    SharedArrayBuffer: typeof SharedArrayBuffer !== 'undefined',
+    Promise: (typeof Promise !== 'undefined'),
+    Proxy: (typeof Proxy !== 'undefined'),
+    WebAssembly: (typeof WebAssembly !== 'undefined'),
+    structuredClone: (typeof structuredClone !== 'undefined'),
+    SharedArrayBuffer: (typeof SharedArrayBuffer !== 'undefined'),
     localStorage: false,
-    repeat: false,
     regex_unicode: false,
     regex_lookbehind: false,
     regex_sticky: false
   };
-  try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); features.localStorage = true; } catch (e) {}
-  try { features.repeat = ('a'.repeat ? true : false); } catch (e) {}
-  try { new RegExp('a', 'u'); features.regex_unicode = true; } catch (e) {}
-  try { new RegExp('(?<=a)b'); features.regex_lookbehind = true; } catch (e) {}
-  try { new RegExp('a', 'y'); features.regex_sticky = true; } catch (e) {}
+  try { localStorage.setItem('_t','1'); localStorage.removeItem('_t'); features.localStorage = true; } catch(e) {}
+  try { new RegExp('a','u'); features.regex_unicode = true; } catch(e) {}
+  try { new RegExp('(?<=a)b'); features.regex_lookbehind = true; } catch(e) {}
+  try { new RegExp('a','y'); features.regex_sticky = true; } catch(e) {}
+
+  // render feature matrix
+  (function() {
+    if (!$features) return;
+    var out = '';
+    var keys = ['Promise','Proxy','WebAssembly','structuredClone','SharedArrayBuffer','localStorage','regex_unicode','regex_lookbehind','regex_sticky'];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      var cls = features[k] ? 'feat-ok' : 'feat-no';
+      out += '<span class="' + cls + '">' + k + ':' + (features[k] ? 'Y' : 'N') + '</span>';
+    }
+    $features.innerHTML = out;
+  })();
+
+  if ($boot) {
+    $boot.className = 'ok';
+    $boot.textContent = 'Boot 2/2 OK — harness loaded. Tap SELF-TESTS first.';
+  }
 
   var STORAGE_OK = features.localStorage;
 
   function freshState() {
-    return { version: 7, runId: null, startedAt: null, total: 0,
+    return { version: 8, runId: null, startedAt: null, total: 0,
              tests: [], history: [], lastNotifiedInterrupted: null };
-  }
-  function validateState(obj) {
-    if (!obj || typeof obj !== 'object') return { ok:false, error:'not object' };
-    if (obj.version !== 7) return { ok:false, error:'version mismatch' };
-    if (!Array.isArray(obj.tests)) return { ok:false, error:'tests not array' };
-    if (obj.tests.length > 500) return { ok:false, error:'too many' };
-    if (typeof obj.total !== 'number' || obj.total < 0) return { ok:false, error:'bad total' };
-    for (var i = 0; i < obj.tests.length; i++) {
-      var t = obj.tests[i];
-      if (!t || typeof t !== 'object') return { ok:false, error:'test[' + i + ']' };
-      if (typeof t.id !== 'string' || !t.id) return { ok:false, error:'test[' + i + '] id' };
-      if (typeof t.index !== 'number') return { ok:false, error:'test[' + i + '] index' };
-    }
-    return { ok: true };
   }
   function loadState() {
     if (!STORAGE_OK) return freshState();
@@ -324,25 +253,25 @@ window.onerror = function(msg, src, line, col) {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return freshState();
       var obj = JSON.parse(raw);
-      var v = validateState(obj);
-      if (!v.ok) { log('state invalid: ' + v.error); return freshState(); }
+      if (!obj || typeof obj !== 'object' || obj.version !== 8) return freshState();
+      if (!obj.tests || !obj.tests.length) return obj;
       return obj;
-    } catch (e) { return freshState(); }
+    } catch(e) { return freshState(); }
   }
   function saveState(s) {
     if (!STORAGE_OK) return;
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch(e) {}
   }
   function clearState() {
     if (!STORAGE_OK) return;
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
   }
 
   function newRunId() {
-    return 'r' + nowMs().toString(36) + Math.random().toString(36).slice(2, 8);
+    return 'r' + nowMs().toString(36) + Math.random().toString(36).slice(2,8);
   }
   var CURRENT_RUN_ID = null;
-  function isStale(myRunId) { return myRunId !== CURRENT_RUN_ID; }
+  function isStale(id) { return id !== CURRENT_RUN_ID; }
 
   function surfaceOf(id) {
     if (id.indexOf('re_') === 0) return 'regex-jit';
@@ -362,28 +291,26 @@ window.onerror = function(msg, src, line, col) {
     var T = [];
     var rep = strRepeat;
 
-    T.push({ id:'re_backtrack_paren', src:function() { return /(a+)+$/.test(rep('a', 40) + 'b'); } });
-    T.push({ id:'re_backtrack_class', src:function() { return /(x+x+)+y/.test(rep('x', 200)); } });
-    T.push({ id:'re_quant_huge', src:function() { var r = safeRe('a{1000000}'); return r ? r.test(rep('a', 10)) : null; } });
-    T.push({ id:'re_quant_nested_big', src:function() { var r = safeRe('(a|b){50000}c'); return r ? r.test(rep('a', 60000)) : null; } });
-    T.push({ id:'re_lookahead_cap', src:function() { var r = safeRe('(?=(a+))a*b\\1'); return r ? r.test(rep('a', 100)) : null; } });
+    T.push({ id:'re_backtrack_paren', src:function() { return /(a+)+$/.test(rep('a',40)+'b'); } });
+    T.push({ id:'re_backtrack_class', src:function() { return /(x+x+)+y/.test(rep('x',200)); } });
+    T.push({ id:'re_quant_huge', src:function() { var r = safeRe('a{1000000}'); return r ? r.test(rep('a',10)) : null; } });
+    T.push({ id:'re_quant_nested_big', src:function() { var r = safeRe('(a|b){50000}c'); return r ? r.test(rep('a',60000)) : null; } });
+    T.push({ id:'re_lookahead_cap', src:function() { var r = safeRe('(?=(a+))a*b\\1'); return r ? r.test(rep('a',100)) : null; } });
     T.push({ id:'re_backref_many', src:function() { return /(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)\1\2\3\4\5\6\7\8\9\10/.test('abcdefghijabcdefghij'); } });
-    T.push({ id:'re_unicode_prop', prereq:function() { return features.regex_unicode; }, src:function() { var r = safeRe('\\p{L}+', 'u'); return r ? r.test(rep('a', 100000)) : null; } });
-    T.push({ id:'re_charclass_big', src:function() { var r = safeRe('[\\u0000-\\uffff]{100000}'); return r ? r.test(rep('a', 100000)) : null; } });
-    T.push({ id:'re_lookbehind', prereq:function() { return features.regex_lookbehind; }, src:function() { var r = safeRe('(?<=a{100})b'); return r ? r.test(rep('a', 100) + 'b') : null; } });
-    T.push({ id:'re_sticky', prereq:function() { return features.regex_sticky; }, src:function() { var r = safeRe('a', 'y'); if (!r) return null; r.lastIndex = 0; return r.test('aaa'); } });
-    T.push({ id:'re_split_big', src:function() { return rep('a', 100000).split(/(a)/); } });
-    T.push({ id:'re_replace_fn', src:function() { return rep('a', 50000).replace(/a/g, function(m) { return m + m; }); } });
+    T.push({ id:'re_unicode_prop', prereq:function() { return features.regex_unicode; }, src:function() { var r = safeRe('\\p{L}+','u'); return r ? r.test(rep('a',100000)) : null; } });
+    T.push({ id:'re_charclass_big', src:function() { var r = safeRe('[\\u0000-\\uffff]{100000}'); return r ? r.test(rep('a',100000)) : null; } });
+    T.push({ id:'re_lookbehind', prereq:function() { return features.regex_lookbehind; }, src:function() { var r = safeRe('(?<=a{100})b'); return r ? r.test(rep('a',100)+'b') : null; } });
+    T.push({ id:'re_sticky', prereq:function() { return features.regex_sticky; }, src:function() { var r = safeRe('a','y'); if (!r) return null; r.lastIndex = 0; return r.test('aaa'); } });
+    T.push({ id:'re_split_big', src:function() { return rep('a',100000).split(/(a)/); } });
+    T.push({ id:'re_replace_fn', src:function() { return rep('a',50000).replace(/a/g, function(m) { return m+m; }); } });
 
     T.push({ id:'ta_detach_race', prereq:function() { return features.structuredClone; }, src:function() {
-      var b = new ArrayBuffer(65536);
-      var v = new Uint8Array(b);
-      try { structuredClone(b, { transfer: [b] }); } catch (_) {}
+      var b = new ArrayBuffer(65536); var v = new Uint8Array(b);
+      try { structuredClone(b, { transfer:[b] }); } catch(e) {}
       return v[0];
     } });
     T.push({ id:'ta_rebind_chain', src:function() {
-      var b = new ArrayBuffer(4096);
-      var v = new Uint8Array(b);
+      var b = new ArrayBuffer(4096); var v = new Uint8Array(b);
       for (var i = 0; i < 50; i++) v = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
       return v.length;
     } });
@@ -391,32 +318,31 @@ window.onerror = function(msg, src, line, col) {
       return new Uint8Array(new ArrayBuffer(1048576)).subarray(0, 524288);
     } });
     T.push({ id:'ta_shared_buffer', prereq:function() { return features.SharedArrayBuffer; }, src:function() {
-      var b = new SharedArrayBuffer(1048576);
-      return new Uint8Array(b).length;
+      var b = new SharedArrayBuffer(1048576); return new Uint8Array(b).length;
     } });
 
     T.push({ id:'wasm_bad_magic', prereq:function() { return features.WebAssembly; }, src:function() {
-      return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0,0])).catch(function() {});
+      return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0,0])).catch(function(){});
     } });
     T.push({ id:'wasm_bad_section_len', prereq:function() { return features.WebAssembly; }, src:function() {
       return WebAssembly.compile(new Uint8Array([
         0,97,115,109,1,0,0,0, 1,4,1,0x60,0,0, 10,0xFF,0xFF,0xFF,0xFF,0x0F
-      ])).catch(function() {});
+      ])).catch(function(){});
     } });
     T.push({ id:'wasm_empty', prereq:function() { return features.WebAssembly; }, src:function() {
-      return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0])).catch(function() {});
+      return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0])).catch(function(){});
     } });
     T.push({ id:'wasm_many_types', prereq:function() { return features.WebAssembly; }, src:function() {
       var buf = new Uint8Array(4 + 1024);
       buf.set([0,97,115,109,1,0,0,0], 0);
       buf[4] = 1; buf[5] = 0x80; buf[6] = 0x08; buf[7] = 0;
       buf[8] = 0;
-      return WebAssembly.compile(buf).catch(function() {});
+      return WebAssembly.compile(buf).catch(function(){});
     } });
 
     T.push({ id:'promise_chain_1e5', src:function() {
       var p = Promise.resolve(0);
-      for (var i = 0; i < 100000; i++) p = p.then(function(x) { return x + 1; });
+      for (var i = 0; i < 100000; i++) p = p.then(function(x) { return x+1; });
       return p;
     } });
     T.push({ id:'promise_all_10k', src:function() {
@@ -427,25 +353,24 @@ window.onerror = function(msg, src, line, col) {
     T.push({ id:'promise_then_return_self', src:function() {
       var p = Promise.resolve();
       for (var i = 0; i < 1000; i++) p = p.then(function() { return p; });
-      return Promise.race([p, new Promise(function(r) { setTimeout(r, 0); })]);
+      return Promise.race([p, new Promise(function(r) { setTimeout(r,0); })]);
     } });
 
     T.push({ id:'proxy_revoke_race', prereq:function() { return features.Proxy; }, src:function() {
-      var r = Proxy.revocable({}, {});
-      r.revoke();
-      try { Object.keys(r.proxy); } catch (_) {}
+      var r = Proxy.revocable({}, {}); r.revoke();
+      try { Object.keys(r.proxy); } catch(e) {}
     } });
     T.push({ id:'proxy_chain_100', prereq:function() { return features.Proxy; }, src:function() {
-      var p = { a: 1 };
+      var p = { a:1 };
       for (var i = 0; i < 100; i++) {
         var prev = p;
-        p = new Proxy(prev, { get: function(t, k) { return t[k]; } });
+        p = new Proxy(prev, { get:function(t,k) { return t[k]; } });
       }
       return p.a;
     } });
     T.push({ id:'proxy_get_trap_throw', prereq:function() { return features.Proxy; }, src:function() {
-      var p = new Proxy({}, { get: function() { throw new Error('x'); } });
-      try { return p.foo; } catch (_) { return 0; }
+      var p = new Proxy({}, { get:function() { throw new Error('x'); } });
+      try { return p.foo; } catch(e) { return 0; }
     } });
 
     T.push({ id:'clone_deep_chain', prereq:function() { return features.structuredClone; }, src:function() {
@@ -458,17 +383,17 @@ window.onerror = function(msg, src, line, col) {
     } });
 
     T.push({ id:'object_freeze_chain', src:function() {
-      var o = { x: 1 };
+      var o = { x:1 };
       for (var i = 0; i < 100; i++) o = Object.freeze(Object.create(o));
       return o.x;
     } });
 
     T.push({ id:'json_deep_5000', src:function() {
-      var s = rep('[', 5000) + rep(']', 5000);
-      try { JSON.parse(s); } catch (_) {}
+      var s = rep('[',5000) + rep(']',5000);
+      try { JSON.parse(s); } catch(e) {}
     } });
     T.push({ id:'json_huge_number', src:function() {
-      try { JSON.parse('1e' + rep('9', 1000)); } catch (_) {}
+      try { JSON.parse('1e' + rep('9',1000)); } catch(e) {}
     } });
 
     T.push({ id:'func_tostring_many', src:function() {
@@ -492,16 +417,14 @@ window.onerror = function(msg, src, line, col) {
       if (settled) return;
       settled = true;
       var now = nowMs();
-      cb({
-        status: status, startedAt: startedAt, finishedAt: now,
-        elapsedMs: now - startedAt,
-        error: error ? String((error && error.message) || error).slice(0, 400) : null
-      });
+      cb({ status:status, startedAt:startedAt, finishedAt:now,
+           elapsedMs: now - startedAt,
+           error: error ? String((error && error.message) || error).slice(0,400) : null });
     }
     var timer = setTimeout(function() { finish(OUTCOMES.TIMEOUT, null); }, timeoutMs);
     var res;
     try { res = src(); }
-    catch (e) { clearTimeout(timer); finish(OUTCOMES.JS_ERROR, e); return; }
+    catch(e) { clearTimeout(timer); finish(OUTCOMES.JS_ERROR, e); return; }
     if (res && typeof res.then === 'function') {
       res.then(
         function() { clearTimeout(timer); finish(OUTCOMES.COMPLETED, null); },
@@ -525,30 +448,21 @@ window.onerror = function(msg, src, line, col) {
 
   function summarize(run) {
     var counts = { completed:0, js_error:0, timeout:0, interrupted:0, skipped:0 };
-    for (var i = 0; i < (run.tests || []).length; i++) {
+    for (var i = 0; i < run.tests.length; i++) {
       var t = run.tests[i];
-      if (t.status in counts) counts[t.status]++;
+      if (counts[t.status] !== undefined) counts[t.status]++;
     }
     var cand = null;
-    for (var j = 0; j < (run.tests || []).length; j++) {
+    for (var j = 0; j < run.tests.length; j++) {
       if (run.tests[j].status === OUTCOMES.INTERRUPTED) { cand = run.tests[j]; break; }
     }
-    return {
-      runId: run.runId, startedAt: run.startedAt, total: run.total,
-      counts: counts,
-      candidateId: cand ? cand.id : null,
-      candidateSurface: cand ? cand.surface : null
-    };
+    return { runId:run.runId, startedAt:run.startedAt, total:run.total,
+             counts:counts, candidateId: cand ? cand.id : null,
+             candidateSurface: cand ? cand.surface : null };
   }
 
   function run(startIndex, opts) {
     if (running) { log('already running'); return; }
     opts = opts || {};
     var resume = !!opts.resume;
-    var myRunId = resume ? loadState().runId : newRunId();
-    if (!myRunId) { log('resume: no runId'); return; }
-
-    CURRENT_RUN_ID = myRunId;
-    running = true;
-
-    var list = tests(
+    var myRunId = resume ?
