@@ -2,467 +2,527 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>PS4 14.05 WebKit Entry — v8</title>
+<title>PS4 14.05 Entry - v9</title>
 <style>
-* { box-sizing: border-box; }
-html, body { margin:0; padding:0; background:#0a0e14; color:#c8e0c8;
-  font-family:'Courier New',monospace; font-size:14px; line-height:1.4; }
-body { padding:12px; min-height:100vh;
-  background: linear-gradient(180deg,#0a0e14 0%,#141a24 100%); }
-.header { display:flex; align-items:center; padding:8px 0 12px;
-  border-bottom:1px solid #1a2a1a; margin-bottom:12px; }
-.logo { width:36px; height:36px; background:linear-gradient(135deg,#0f0 0%,#0af 100%);
-  border-radius:8px; display:flex; align-items:center; justify-content:center;
-  color:#000; font-weight:bold; font-size:18px; margin-right:10px; }
-.title { font-size:14px; font-weight:bold; color:#a8e0a0; letter-spacing:1px; }
-.subtitle { font-size:10px; color:#5a7a5a; margin-top:2px; }
-#boot-status { padding:10px 12px; border-radius:6px; font-size:11px;
-  margin-bottom:10px; background:#1a1f28; color:#808080; border:1px solid #2a2f38; }
-#boot-status.ok { color:#0f0; border-color:#0f0; background:#0a1a0a; }
-#boot-status.err { color:#f44; border-color:#f44; background:#1a0a0a; }
-.box { background:#141a24; border:1px solid #2a3a2a; border-radius:8px;
-  padding:10px 14px; margin-bottom:10px; }
-.label { font-size:9px; color:#5a7a5a; letter-spacing:1px; margin-bottom:4px; }
-#id { font-size:22px; color:#ff0; font-weight:bold; word-break:break-all; }
-.progress-bar { height:8px; background:#1a2a1a; border-radius:4px;
-  overflow:hidden; margin-bottom:10px; }
-#fill { height:100%; background:linear-gradient(90deg,#0f0,#0af); width:0%; }
-.status-row { display:flex; justify-content:space-between; align-items:center;
-  margin-bottom:12px; padding:0 4px; }
-#stat { color:#8f8; font-size:11px; }
-#outcome { font-size:13px; font-weight:bold; }
-.out-completed { color:#0f0; }
-.out-js_error { color:#fb0; }
-.out-timeout { color:#f80; }
-.out-interrupted { color:#f44; }
-.out-skipped { color:#888; }
-.section-label { font-size:10px; color:#5a7a5a; letter-spacing:1px;
-  margin:12px 0 6px; padding-left:2px; }
-.buttons { display:block; margin-bottom:8px; }
-.btn { display:inline-block; width:48%; margin:0 1% 6px 0; padding:14px 10px;
-  background:#1a2a1a; color:#a8e0a0; border:1px solid #2a4a2a; border-radius:6px;
-  font-size:12px; font-family:inherit; font-weight:bold; cursor:pointer;
-  text-align:center; min-height:44px; vertical-align:top; }
-.btn:hover, .btn:active { background:#2a4a2a; border-color:#4a7a4a; color:#fff; }
-.btn.primary { display:block; width:100%; margin:0 0 6px 0;
-  background:linear-gradient(135deg,#0f0 0%,#0a5 100%); color:#000;
-  border-color:#0f0; font-size:14px; min-height:52px; }
-.btn.danger { border-color:#a44; color:#f88; }
-#import-area { width:100%; height:70px; background:#0a0e14; color:#0f0;
-  border:1px solid #2a4a2a; border-radius:6px; font-family:inherit;
-  font-size:10px; padding:6px; }
-.panel { background:#141a24; color:#c8e0c8; border-left:3px solid #2a4a2a;
-  padding:10px 12px; margin:8px 0; border-radius:4px; font-size:11px; }
-.panel.ok { background:#0a1a0a; color:#8f8; border-left-color:#0f0; }
-.panel.warn { background:#1a1a0a; color:#fb0; border-left-color:#fb0; }
-.panel b { display:block; margin-bottom:4px; font-size:12px; }
-#log { background:#000; color:#8f8; border:1px solid #1a2a1a; border-radius:6px;
-  padding:8px; font-size:10px; max-height:280px; overflow:auto;
-  white-space:pre-wrap; word-break:break-all; margin:0; }
-#error-box { background:#1a0a0a; color:#f88; border:1px solid #f44;
-  border-radius:6px; padding:10px; margin:8px 0; font-size:11px;
-  word-break:break-all; display:none; }
-#features { font-size:10px; color:#8a8; margin:6px 0; }
-.feat-ok { color:#0f0; margin-right:6px; }
-.feat-no { color:#f44; margin-right:6px; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#0a0e14;color:#c8e0c8;
+  font-family:'Courier New',monospace;font-size:14px;line-height:1.4}
+body{padding:10px}
+h1{font-size:14px;margin:0 0 8px;color:#a8e0a0;letter-spacing:1px}
+#diag{background:#101418;border:1px solid #2a3a2a;border-radius:6px;
+  padding:8px;margin-bottom:10px;font-size:10px;white-space:pre-wrap;
+  max-height:150px;overflow:auto;color:#8f8}
+#diag.bad{border-color:#f44}
+.step-ok{color:#0f0}
+.step-fail{color:#f44}
+#boot{background:#1a1f28;padding:8px 10px;border-radius:6px;
+  font-size:11px;margin-bottom:8px;border:1px solid #2a2f38}
+#boot.ok{color:#0f0;border-color:#0f0;background:#0a1a0a}
+#boot.err{color:#f44;border-color:#f44;background:#1a0a0a}
+#err{background:#1a0a0a;color:#f88;border:1px solid #f44;border-radius:6px;
+  padding:8px;margin:6px 0;font-size:11px;word-break:break-all;display:none}
+.box{background:#141a24;border:1px solid #2a3a2a;border-radius:8px;
+  padding:8px 12px;margin:6px 0}
+.label{font-size:9px;color:#5a7a5a;letter-spacing:1px;margin-bottom:3px}
+#id{font-size:20px;color:#ff0;font-weight:bold;word-break:break-all}
+.bar{height:6px;background:#1a2a1a;border-radius:3px;overflow:hidden;margin:6px 0}
+#fill{height:100%;background:#0f0;width:0%}
+#stat{color:#8f8;font-size:11px;margin:4px 0}
+#out{font-size:12px;font-weight:bold;margin:4px 0}
+.o-completed{color:#0f0}.o-js_error{color:#fb0}.o-timeout{color:#f80}
+.o-interrupted{color:#f44}.o-skipped{color:#888}
+.btns{margin:6px 0}
+.btn{display:inline-block;width:48%;margin:0 1% 6px 0;padding:12px 6px;
+  background:#1a2a1a;color:#a8e0a0;border:1px solid #2a4a2a;border-radius:6px;
+  font-size:11px;font-family:inherit;font-weight:bold;cursor:pointer;
+  text-align:center;vertical-align:top}
+.btn:active,.btn:hover{background:#2a4a2a;border-color:#4a7a4a;color:#fff}
+.btn.primary{display:block;width:100%;margin:0 0 6px 0;
+  background:#0f0;color:#000;border-color:#0f0;font-size:13px}
+#features{font-size:10px;margin:6px 0}
+.f-ok{color:#0f0;margin-right:6px}.f-no{color:#f44;margin-right:6px}
+#log{background:#000;color:#8f8;border:1px solid #1a2a1a;border-radius:6px;
+  padding:6px;font-size:10px;max-height:200px;overflow:auto;
+  white-space:pre-wrap;word-break:break-all;margin:0}
 </style>
 </head>
 <body>
-
-<div class="header">
-  <div class="logo">D</div>
-  <div>
-    <div class="title">PS4 14.05 WEBKIT ENTRY — v8</div>
-    <div class="subtitle">ES5 · no repeat/filter/map · two scripts</div>
-  </div>
-</div>
-
-<div id="boot-status">Boot 1/2: waiting for script 2...</div>
+<h1>PS4 14.05 WEBKIT ENTRY - v9</h1>
+<div id="boot">booting...</div>
+<div id="diag">waiting for diagnostics...</div>
+<div id="err"></div>
 
 <div class="box">
   <div class="label">CURRENT TEST</div>
-  <div id="id">—</div>
+  <div id="id">-</div>
+</div>
+<div class="bar"><div id="fill"></div></div>
+<div id="stat">idle</div>
+<div id="out"></div>
+
+<div class="btns">
+  <button class="btn primary" onclick="DS_start()">START FRESH RUN</button>
+  <button class="btn" onclick="DS_resume()">RESUME</button>
+  <button class="btn" onclick="DS_repro()">REPRO</button>
+  <button class="btn" onclick="DS_minimize()">MINIMIZE</button>
+  <button class="btn" onclick="DS_reset()">RESET</button>
+</div>
+<div class="btns">
+  <button class="btn" onclick="DS_selftest()">SELF-TESTS</button>
+  <button class="btn" onclick="DS_features()">FEATURES</button>
+  <button class="btn" onclick="DS_history()">HISTORY</button>
+  <button class="btn" onclick="DS_export()">EXPORT</button>
+  <button class="btn" onclick="DS_import()">IMPORT</button>
 </div>
 
-<div class="progress-bar"><div id="fill"></div></div>
-
-<div class="status-row">
-  <div id="stat">idle</div>
-  <div id="outcome"></div>
-</div>
-
-<div class="section-label">RUN</div>
-<div class="buttons">
-  <button class="btn primary" onclick="DS_start()">▶ START FRESH RUN</button>
-  <button class="btn" onclick="DS_resume()">↻ RESUME</button>
-  <button class="btn" onclick="DS_repro()">↺ REPRO</button>
-  <button class="btn" onclick="DS_minimize()">⤓ MINIMIZE</button>
-  <button class="btn danger" onclick="DS_reset()">✕ RESET</button>
-</div>
-
-<div class="section-label">DIAGNOSTICS</div>
-<div class="buttons">
-  <button class="btn" onclick="DS_selftest()">✓ SELF-TESTS</button>
-  <button class="btn" onclick="DS_features()">⚙ FEATURES</button>
-  <button class="btn" onclick="DS_history()">▤ HISTORY</button>
-</div>
-
-<div class="section-label">DATA</div>
-<div class="buttons">
-  <button class="btn" onclick="DS_export()">↑ EXPORT STATE</button>
-  <button class="btn" onclick="DS_import()">↓ IMPORT STATE</button>
-</div>
-
-<textarea id="import-area" placeholder="Paste state JSON here, then press IMPORT"></textarea>
+<textarea id="import-area" style="width:100%;height:60px;background:#0a0e14;
+  color:#0f0;border:1px solid #2a4a2a;border-radius:6px;font-family:inherit;
+  font-size:10px;padding:4px" placeholder="paste state JSON"></textarea>
 
 <div id="box"></div>
 <div id="features"></div>
-<div id="error-box"></div>
-
-<div class="section-label">LOG</div>
 <pre id="log"></pre>
 
 <!-- ============================================================ -->
-<!-- SCRIPT 1: bootstrap. runs immediately. sets up error trap.    -->
+<!-- SCRIPT 1 - BOOTSTRAP + DIAG                                  -->
+<!-- ============================================================ -->
+<script>
+window.__diag = [];
+window.__boot = function(msg, ok) {
+  var tag = ok ? 'OK' : 'FAIL';
+  window.__diag.push('[' + tag + '] ' + msg);
+  var el = document.getElementById('diag');
+  if (el) {
+    var html = '';
+    for (var i = 0; i < window.__diag.length; i++) {
+      var line = window.__diag[i];
+      var cls = line.indexOf('[OK]') === 0 ? 'step-ok' : 'step-fail';
+      html += '<span class="' + cls + '">' + line + '</span>\n';
+    }
+    el.innerHTML = html;
+    if (!ok) el.className = 'bad';
+  }
+  var bs = document.getElementById('boot');
+  if (bs) {
+    if (ok) { bs.className = 'ok'; bs.textContent = 'boot ' + window.__diag.length + ' steps OK'; }
+    else { bs.className = 'err'; bs.textContent = 'BOOT FAILED: ' + msg; }
+  }
+};
+window.onerror = function(msg, src, line, col) {
+  window.__boot('JS ERROR: ' + msg + ' @' + line + ':' + col, false);
+  return true;
+};
+var dummies = ['DS_start','DS_resume','DS_repro','DS_minimize','DS_reset',
+               'DS_selftest','DS_features','DS_history','DS_export','DS_import'];
+for (var di = 0; di < dummies.length; di++) {
+  (function(name) {
+    if (typeof window[name] !== 'function') {
+      window[name] = function() {
+        window.__boot('button ' + name + ' - script did not load', false);
+      };
+    }
+  })(dummies[di]);
+}
+window.__boot('script 1 - bootstrap', true);
+</script>
+
+<!-- ============================================================ -->
+<!-- SCRIPT 2 - FEATURE DETECTION                                 -->
 <!-- ============================================================ -->
 <script>
 (function() {
-  var eb = document.getElementById('error-box');
-  var bs = document.getElementById('boot-status');
-  var errs = [];
-  function showErr(m) {
-    errs.push(m);
-    if (eb) { eb.style.display = 'block'; eb.textContent = 'ERROR:\n' + errs.join('\n'); }
-    if (bs) { bs.className = 'err'; bs.textContent = 'Boot FAILED: ' + m; }
-  }
-  window.DS_bootError = showErr;
-  window.onerror = function(msg, src, line, col) {
-    showErr(msg + ' @' + line + ':' + col);
-    return true;
-  };
-  // dummy globals — replaced by script 2 if it loads
-  var names = ['DS_start','DS_resume','DS_repro','DS_minimize','DS_reset',
-               'DS_selftest','DS_features','DS_history','DS_export','DS_import'];
-  for (var i = 0; i < names.length; i++) {
-    (function(n) {
-      if (typeof window[n] !== 'function') {
-        window[n] = function() {
-          showErr('button ' + n + ' — script 2 did not load');
-        };
-      }
-    })(names[i]);
+  try {
+    var f = {
+      Promise: typeof Promise !== 'undefined',
+      Proxy: typeof Proxy !== 'undefined',
+      WebAssembly: typeof WebAssembly !== 'undefined',
+      structuredClone: typeof structuredClone !== 'undefined',
+      SharedArrayBuffer: typeof SharedArrayBuffer !== 'undefined',
+      localStorage: false,
+      re_unicode: false,
+      re_lookbehind: false,
+      re_sticky: false
+    };
+    try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); f.localStorage = true; } catch (e) {}
+    try { new RegExp('a', 'u'); f.re_unicode = true; } catch (e) {}
+    try { new RegExp('(?<=a)b'); f.re_lookbehind = true; } catch (e) {}
+    try { new RegExp('a', 'y'); f.re_sticky = true; } catch (e) {}
+
+    window.DS_FEATURES = f;
+
+    var keys = ['Promise','Proxy','WebAssembly','structuredClone','SharedArrayBuffer','localStorage','re_unicode','re_lookbehind','re_sticky'];
+    var html = '';
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      var cls = f[k] ? 'f-ok' : 'f-no';
+      html += '<span class="' + cls + '">' + k + ':' + (f[k] ? 'Y' : 'N') + '</span>';
+    }
+    var el = document.getElementById('features');
+    if (el) el.innerHTML = html;
+
+    window.__boot('script 2 - features detected', true);
+  } catch (e) {
+    window.__boot('script 2 - THREW: ' + (e.message || e), false);
   }
 })();
 </script>
 
 <!-- ============================================================ -->
-<!-- SCRIPT 2: the harness. ES5 only, no repeat/filter/map.       -->
+<!-- SCRIPT 3 - CORE HELPERS + STATE + TESTS                      -->
 <!-- ============================================================ -->
 <script>
 (function() {
-  'use strict';
+  try {
+    var STORAGE_KEY = 'ps4_web_entry_v9';
+    var HISTORY_MAX = 5;
 
-  var STORAGE_KEY = 'ps4_web_entry_v8';
-  var TEST_TIMEOUT_MS = 1500;
-  var HISTORY_MAX = 5;
+    var OUT = {
+      PENDING:'pending', RUNNING:'running', COMPLETED:'completed',
+      JS_ERROR:'js_error', TIMEOUT:'timeout', INTERRUPTED:'interrupted',
+      SKIPPED:'skipped'
+    };
 
-  var OUTCOMES = {
-    PENDING:'pending', RUNNING:'running', COMPLETED:'completed',
-    JS_ERROR:'js_error', TIMEOUT:'timeout', INTERRUPTED:'interrupted',
-    SKIPPED:'skipped'
-  };
+    function $(id) { return document.getElementById(id); }
+    function nowMs() { return (new Date()).getTime(); }
+    function rep(s, n) { var o = ''; for (var i = 0; i < n; i++) o += s; return o; }
+    function safeRe(p, fl) { try { return new RegExp(p, fl || ''); } catch (e) { return null; } }
+    function txt(el, s) { if (el) el.textContent = s; }
+    function clear(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
 
-  function $(id) { return document.getElementById(id); }
-  function nowMs() { return (new Date()).getTime(); }
-  function strRepeat(s, n) { var o = ''; for (var i = 0; i < n; i++) o += s; return o; }
-  function safeRe(p, f) { try { return new RegExp(p, f || ''); } catch(e) { return null; } }
-  function setText(el, s) { if (el) el.textContent = s; }
-  function clearChildren(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
-
-  var $id = $('id'), $stat = $('stat'), $fill = $('fill'), $log = $('log'),
-      $outcome = $('outcome'), $box = $('box'), $importArea = $('import-area'),
-      $boot = $('boot-status'), $features = $('features');
-
-  function log(msg) {
-    var d = new Date();
-    function p(n) { return n < 10 ? '0' + n : '' + n; }
-    var ts = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
-    if ($log) $log.textContent = '[' + ts + '] ' + msg + '\n' + $log.textContent;
-  }
-  function showPanel(kind, title, lines) {
-    if (!$box) return;
-    clearChildren($box);
-    var p = document.createElement('div');
-    p.className = 'panel' + (kind === 'ok' ? ' ok' : kind === 'warn' ? ' warn' : '');
-    var t = document.createElement('b'); t.textContent = title; p.appendChild(t);
-    for (var i = 0; i < lines.length; i++) {
-      p.appendChild(document.createTextNode(lines[i]));
-      if (i < lines.length - 1) p.appendChild(document.createElement('br'));
+    function log(msg) {
+      var d = new Date();
+      function pad(n) { return n < 10 ? '0' + n : '' + n; }
+      var ts = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      var el = $('log');
+      if (el) el.textContent = '[' + ts + '] ' + msg + '\n' + el.textContent;
     }
-    $box.appendChild(p);
-  }
-  function setProg(p) {
-    if (p < 0) p = 0; if (p > 1) p = 1;
-    if ($fill) $fill.style.width = (p * 100).toFixed(1) + '%';
-  }
 
-  // ── feature detection (safe on old WebKit) ────────────────
-  var features = {
-    Promise: (typeof Promise !== 'undefined'),
-    Proxy: (typeof Proxy !== 'undefined'),
-    WebAssembly: (typeof WebAssembly !== 'undefined'),
-    structuredClone: (typeof structuredClone !== 'undefined'),
-    SharedArrayBuffer: (typeof SharedArrayBuffer !== 'undefined'),
-    localStorage: false,
-    regex_unicode: false,
-    regex_lookbehind: false,
-    regex_sticky: false
-  };
-  try { localStorage.setItem('_t','1'); localStorage.removeItem('_t'); features.localStorage = true; } catch(e) {}
-  try { new RegExp('a','u'); features.regex_unicode = true; } catch(e) {}
-  try { new RegExp('(?<=a)b'); features.regex_lookbehind = true; } catch(e) {}
-  try { new RegExp('a','y'); features.regex_sticky = true; } catch(e) {}
-
-  // render feature matrix
-  (function() {
-    if (!$features) return;
-    var out = '';
-    var keys = ['Promise','Proxy','WebAssembly','structuredClone','SharedArrayBuffer','localStorage','regex_unicode','regex_lookbehind','regex_sticky'];
-    for (var i = 0; i < keys.length; i++) {
-      var k = keys[i];
-      var cls = features[k] ? 'feat-ok' : 'feat-no';
-      out += '<span class="' + cls + '">' + k + ':' + (features[k] ? 'Y' : 'N') + '</span>';
+    function prog(p) {
+      if (p < 0) p = 0; if (p > 1) p = 1;
+      var el = $('fill');
+      if (el) el.style.width = (p * 100).toFixed(1) + '%';
     }
-    $features.innerHTML = out;
-  })();
 
-  if ($boot) {
-    $boot.className = 'ok';
-    $boot.textContent = 'Boot 2/2 OK — harness loaded. Tap SELF-TESTS first.';
-  }
-
-  var STORAGE_OK = features.localStorage;
-
-  function freshState() {
-    return { version: 8, runId: null, startedAt: null, total: 0,
-             tests: [], history: [], lastNotifiedInterrupted: null };
-  }
-  function loadState() {
-    if (!STORAGE_OK) return freshState();
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return freshState();
-      var obj = JSON.parse(raw);
-      if (!obj || typeof obj !== 'object' || obj.version !== 8) return freshState();
-      if (!obj.tests || !obj.tests.length) return obj;
-      return obj;
-    } catch(e) { return freshState(); }
-  }
-  function saveState(s) {
-    if (!STORAGE_OK) return;
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch(e) {}
-  }
-  function clearState() {
-    if (!STORAGE_OK) return;
-    try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
-  }
-
-  function newRunId() {
-    return 'r' + nowMs().toString(36) + Math.random().toString(36).slice(2,8);
-  }
-  var CURRENT_RUN_ID = null;
-  function isStale(id) { return id !== CURRENT_RUN_ID; }
-
-  function surfaceOf(id) {
-    if (id.indexOf('re_') === 0) return 'regex-jit';
-    if (id.indexOf('ta_') === 0) return 'typed-array';
-    if (id.indexOf('wasm_') === 0) return 'wasm-validator';
-    if (id.indexOf('promise_') === 0) return 'promise-microtask';
-    if (id.indexOf('proxy_') === 0) return 'proxy-reflect';
-    if (id.indexOf('clone_') === 0) return 'structured-clone';
-    if (id.indexOf('object_') === 0) return 'object-graph';
-    if (id.indexOf('json_') === 0) return 'json-parser';
-    if (id.indexOf('func_') === 0) return 'function-engine';
-    if (id.indexOf('self_') === 0) return 'self-test';
-    return 'other';
-  }
-
-  function tests() {
-    var T = [];
-    var rep = strRepeat;
-
-    T.push({ id:'re_backtrack_paren', src:function() { return /(a+)+$/.test(rep('a',40)+'b'); } });
-    T.push({ id:'re_backtrack_class', src:function() { return /(x+x+)+y/.test(rep('x',200)); } });
-    T.push({ id:'re_quant_huge', src:function() { var r = safeRe('a{1000000}'); return r ? r.test(rep('a',10)) : null; } });
-    T.push({ id:'re_quant_nested_big', src:function() { var r = safeRe('(a|b){50000}c'); return r ? r.test(rep('a',60000)) : null; } });
-    T.push({ id:'re_lookahead_cap', src:function() { var r = safeRe('(?=(a+))a*b\\1'); return r ? r.test(rep('a',100)) : null; } });
-    T.push({ id:'re_backref_many', src:function() { return /(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)\1\2\3\4\5\6\7\8\9\10/.test('abcdefghijabcdefghij'); } });
-    T.push({ id:'re_unicode_prop', prereq:function() { return features.regex_unicode; }, src:function() { var r = safeRe('\\p{L}+','u'); return r ? r.test(rep('a',100000)) : null; } });
-    T.push({ id:'re_charclass_big', src:function() { var r = safeRe('[\\u0000-\\uffff]{100000}'); return r ? r.test(rep('a',100000)) : null; } });
-    T.push({ id:'re_lookbehind', prereq:function() { return features.regex_lookbehind; }, src:function() { var r = safeRe('(?<=a{100})b'); return r ? r.test(rep('a',100)+'b') : null; } });
-    T.push({ id:'re_sticky', prereq:function() { return features.regex_sticky; }, src:function() { var r = safeRe('a','y'); if (!r) return null; r.lastIndex = 0; return r.test('aaa'); } });
-    T.push({ id:'re_split_big', src:function() { return rep('a',100000).split(/(a)/); } });
-    T.push({ id:'re_replace_fn', src:function() { return rep('a',50000).replace(/a/g, function(m) { return m+m; }); } });
-
-    T.push({ id:'ta_detach_race', prereq:function() { return features.structuredClone; }, src:function() {
-      var b = new ArrayBuffer(65536); var v = new Uint8Array(b);
-      try { structuredClone(b, { transfer:[b] }); } catch(e) {}
-      return v[0];
-    } });
-    T.push({ id:'ta_rebind_chain', src:function() {
-      var b = new ArrayBuffer(4096); var v = new Uint8Array(b);
-      for (var i = 0; i < 50; i++) v = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
-      return v.length;
-    } });
-    T.push({ id:'ta_subarray_huge', src:function() {
-      return new Uint8Array(new ArrayBuffer(1048576)).subarray(0, 524288);
-    } });
-    T.push({ id:'ta_shared_buffer', prereq:function() { return features.SharedArrayBuffer; }, src:function() {
-      var b = new SharedArrayBuffer(1048576); return new Uint8Array(b).length;
-    } });
-
-    T.push({ id:'wasm_bad_magic', prereq:function() { return features.WebAssembly; }, src:function() {
-      return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0,0])).catch(function(){});
-    } });
-    T.push({ id:'wasm_bad_section_len', prereq:function() { return features.WebAssembly; }, src:function() {
-      return WebAssembly.compile(new Uint8Array([
-        0,97,115,109,1,0,0,0, 1,4,1,0x60,0,0, 10,0xFF,0xFF,0xFF,0xFF,0x0F
-      ])).catch(function(){});
-    } });
-    T.push({ id:'wasm_empty', prereq:function() { return features.WebAssembly; }, src:function() {
-      return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0])).catch(function(){});
-    } });
-    T.push({ id:'wasm_many_types', prereq:function() { return features.WebAssembly; }, src:function() {
-      var buf = new Uint8Array(4 + 1024);
-      buf.set([0,97,115,109,1,0,0,0], 0);
-      buf[4] = 1; buf[5] = 0x80; buf[6] = 0x08; buf[7] = 0;
-      buf[8] = 0;
-      return WebAssembly.compile(buf).catch(function(){});
-    } });
-
-    T.push({ id:'promise_chain_1e5', src:function() {
-      var p = Promise.resolve(0);
-      for (var i = 0; i < 100000; i++) p = p.then(function(x) { return x+1; });
-      return p;
-    } });
-    T.push({ id:'promise_all_10k', src:function() {
-      var arr = [];
-      for (var i = 0; i < 10000; i++) arr.push(Promise.resolve(i));
-      return Promise.all(arr);
-    } });
-    T.push({ id:'promise_then_return_self', src:function() {
-      var p = Promise.resolve();
-      for (var i = 0; i < 1000; i++) p = p.then(function() { return p; });
-      return Promise.race([p, new Promise(function(r) { setTimeout(r,0); })]);
-    } });
-
-    T.push({ id:'proxy_revoke_race', prereq:function() { return features.Proxy; }, src:function() {
-      var r = Proxy.revocable({}, {}); r.revoke();
-      try { Object.keys(r.proxy); } catch(e) {}
-    } });
-    T.push({ id:'proxy_chain_100', prereq:function() { return features.Proxy; }, src:function() {
-      var p = { a:1 };
-      for (var i = 0; i < 100; i++) {
-        var prev = p;
-        p = new Proxy(prev, { get:function(t,k) { return t[k]; } });
+    function panel(kind, title, lines) {
+      var box = $('box');
+      if (!box) return;
+      clear(box);
+      var p = document.createElement('div');
+      p.style.background = kind === 'ok' ? '#0a1a0a' : '#1a1a0a';
+      p.style.color = kind === 'ok' ? '#8f8' : '#fb0';
+      p.style.borderLeft = '3px solid ' + (kind === 'ok' ? '#0f0' : '#fb0');
+      p.style.padding = '8px 10px';
+      p.style.margin = '6px 0';
+      p.style.fontSize = '11px';
+      var t = document.createElement('b');
+      t.textContent = title;
+      p.appendChild(t);
+      for (var i = 0; i < lines.length; i++) {
+        p.appendChild(document.createElement('br'));
+        p.appendChild(document.createTextNode(lines[i]));
       }
-      return p.a;
-    } });
-    T.push({ id:'proxy_get_trap_throw', prereq:function() { return features.Proxy; }, src:function() {
-      var p = new Proxy({}, { get:function() { throw new Error('x'); } });
-      try { return p.foo; } catch(e) { return 0; }
-    } });
-
-    T.push({ id:'clone_deep_chain', prereq:function() { return features.structuredClone; }, src:function() {
-      var a = {}; var cur = a;
-      for (var i = 0; i < 1000; i++) { cur.next = {}; cur = cur.next; }
-      structuredClone(a);
-    } });
-    T.push({ id:'clone_cyclic', prereq:function() { return features.structuredClone; }, src:function() {
-      var a = {}; a.self = a; structuredClone(a);
-    } });
-
-    T.push({ id:'object_freeze_chain', src:function() {
-      var o = { x:1 };
-      for (var i = 0; i < 100; i++) o = Object.freeze(Object.create(o));
-      return o.x;
-    } });
-
-    T.push({ id:'json_deep_5000', src:function() {
-      var s = rep('[',5000) + rep(']',5000);
-      try { JSON.parse(s); } catch(e) {}
-    } });
-    T.push({ id:'json_huge_number', src:function() {
-      try { JSON.parse('1e' + rep('9',1000)); } catch(e) {}
-    } });
-
-    T.push({ id:'func_tostring_many', src:function() {
-      var f = function() { return 1; };
-      for (var i = 0; i < 1000; i++) f.toString();
-      return f();
-    } });
-    T.push({ id:'func_new_chain', src:function() {
-      var f = function() {};
-      for (var i = 0; i < 50; i++) f = new Function('return ' + f.toString());
-      return f();
-    } });
-
-    return T;
-  }
-
-  function executeTest(src, timeoutMs, cb) {
-    var startedAt = nowMs();
-    var settled = false;
-    function finish(status, error) {
-      if (settled) return;
-      settled = true;
-      var now = nowMs();
-      cb({ status:status, startedAt:startedAt, finishedAt:now,
-           elapsedMs: now - startedAt,
-           error: error ? String((error && error.message) || error).slice(0,400) : null });
+      box.appendChild(p);
     }
-    var timer = setTimeout(function() { finish(OUTCOMES.TIMEOUT, null); }, timeoutMs);
-    var res;
-    try { res = src(); }
-    catch(e) { clearTimeout(timer); finish(OUTCOMES.JS_ERROR, e); return; }
-    if (res && typeof res.then === 'function') {
-      res.then(
-        function() { clearTimeout(timer); finish(OUTCOMES.COMPLETED, null); },
-        function(e) { clearTimeout(timer); finish(OUTCOMES.JS_ERROR, e); }
-      );
-    } else {
-      clearTimeout(timer);
-      finish(OUTCOMES.COMPLETED, null);
+
+    var FEATURES = window.DS_FEATURES || {};
+    var STORAGE_OK = !!FEATURES.localStorage;
+
+    function freshState() {
+      return { v: 9, runId: null, startedAt: null, total: 0,
+               tests: [], history: [], lastNotif: null };
     }
-  }
 
-  var running = false;
-
-  function saveRecord(myRunId, record) {
-    if (isStale(myRunId)) return;
-    var s = loadState();
-    if (s.runId !== myRunId) return;
-    s.tests.push(record);
-    saveState(s);
-  }
-
-  function summarize(run) {
-    var counts = { completed:0, js_error:0, timeout:0, interrupted:0, skipped:0 };
-    for (var i = 0; i < run.tests.length; i++) {
-      var t = run.tests[i];
-      if (counts[t.status] !== undefined) counts[t.status]++;
+    function loadState() {
+      if (!STORAGE_OK) return freshState();
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return freshState();
+        var obj = JSON.parse(raw);
+        if (!obj || obj.v !== 9) return freshState();
+        if (!obj.tests) obj.tests = [];
+        if (!obj.history) obj.history = [];
+        return obj;
+      } catch (e) { return freshState(); }
     }
-    var cand = null;
-    for (var j = 0; j < run.tests.length; j++) {
-      if (run.tests[j].status === OUTCOMES.INTERRUPTED) { cand = run.tests[j]; break; }
-    }
-    return { runId:run.runId, startedAt:run.startedAt, total:run.total,
-             counts:counts, candidateId: cand ? cand.id : null,
-             candidateSurface: cand ? cand.surface : null };
-  }
 
-  function run(startIndex, opts) {
-    if (running) { log('already running'); return; }
-    opts = opts || {};
-    var resume = !!opts.resume;
-    var myRunId = resume ?
+    function saveState(s) {
+      if (!STORAGE_OK) return;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
+    }
+
+    function clearState() {
+      if (!STORAGE_OK) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+
+    function newRunId() {
+      return 'r' + nowMs().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    function surfaceOf(id) {
+      if (id.indexOf('re_') === 0) return 'regex-jit';
+      if (id.indexOf('ta_') === 0) return 'typed-array';
+      if (id.indexOf('wasm_') === 0) return 'wasm-validator';
+      if (id.indexOf('promise_') === 0) return 'promise-microtask';
+      if (id.indexOf('proxy_') === 0) return 'proxy-reflect';
+      if (id.indexOf('clone_') === 0) return 'structured-clone';
+      if (id.indexOf('object_') === 0) return 'object-graph';
+      if (id.indexOf('json_') === 0) return 'json-parser';
+      if (id.indexOf('func_') === 0) return 'function-engine';
+      if (id.indexOf('self_') === 0) return 'self-test';
+      return 'other';
+    }
+
+    function tests() {
+      var T = [];
+      T.push({ id:'re_backtrack_paren', src:function() { return /(a+)+$/.test(rep('a', 40) + 'b'); } });
+      T.push({ id:'re_backtrack_class', src:function() { return /(x+x+)+y/.test(rep('x', 200)); } });
+      T.push({ id:'re_quant_huge', src:function() { var r = safeRe('a{1000000}'); return r ? r.test(rep('a', 10)) : null; } });
+      T.push({ id:'re_quant_big', src:function() { var r = safeRe('(a|b){50000}c'); return r ? r.test(rep('a', 60000)) : null; } });
+      T.push({ id:'re_lookahead', src:function() { var r = safeRe('(?=(a+))a*b\\1'); return r ? r.test(rep('a', 100)) : null; } });
+      T.push({ id:'re_charclass', src:function() { var r = safeRe('[\\u0000-\\uffff]{100000}'); return r ? r.test(rep('a', 100000)) : null; } });
+      T.push({ id:'re_split_big', src:function() { return rep('a', 100000).split(/(a)/); } });
+      T.push({ id:'re_replace_fn', src:function() { return rep('a', 50000).replace(/a/g, function(m) { return m + m; }); } });
+
+      T.push({ id:'ta_rebind', src:function() {
+        var b = new ArrayBuffer(4096); var v = new Uint8Array(b);
+        for (var i = 0; i < 50; i++) v = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
+        return v.length;
+      } });
+      T.push({ id:'ta_subarray', src:function() {
+        return new Uint8Array(new ArrayBuffer(1048576)).subarray(0, 524288);
+      } });
+      T.push({ id:'ta_detach', prereq:function() { return !!FEATURES.structuredClone; }, src:function() {
+        var b = new ArrayBuffer(65536); var v = new Uint8Array(b);
+        try { structuredClone(b, { transfer:[b] }); } catch (e) {}
+        return v[0];
+      } });
+
+      T.push({ id:'wasm_magic', prereq:function() { return !!FEATURES.WebAssembly; }, src:function() {
+        return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0,0])).catch(function() {});
+      } });
+      T.push({ id:'wasm_section', prereq:function() { return !!FEATURES.WebAssembly; }, src:function() {
+        return WebAssembly.compile(new Uint8Array([
+          0,97,115,109,1,0,0,0, 1,4,1,0x60,0,0, 10,0xFF,0xFF,0xFF,0xFF,0x0F
+        ])).catch(function() {});
+      } });
+
+      T.push({ id:'promise_chain', prereq:function() { return !!FEATURES.Promise; }, src:function() {
+        var p = Promise.resolve(0);
+        for (var i = 0; i < 100000; i++) p = p.then(function(x) { return x + 1; });
+        return p;
+      } });
+
+      T.push({ id:'proxy_revoke', prereq:function() { return !!FEATURES.Proxy; }, src:function() {
+        var r = Proxy.revocable({}, {}); r.revoke();
+        try { Object.keys(r.proxy); } catch (e) {}
+      } });
+
+      T.push({ id:'object_freeze', src:function() {
+        var o = { x: 1 };
+        for (var i = 0; i < 100; i++) o = Object.freeze(Object.create(o));
+        return o.x;
+      } });
+
+      T.push({ id:'json_deep', src:function() {
+        var s = rep('[', 5000) + rep(']', 5000);
+        try { JSON.parse(s); } catch (e) {}
+      } });
+
+      T.push({ id:'func_new', src:function() {
+        var f = function() {};
+        for (var i = 0; i < 50; i++) f = new Function('return ' + f.toString());
+        return f();
+      } });
+
+      return T;
+    }
+
+    window.DS_INTERNAL = {
+      STORAGE_KEY: STORAGE_KEY,
+      HISTORY_MAX: HISTORY_MAX,
+      OUT: OUT,
+      $: $, nowMs: nowMs, rep: rep, safeRe: safeRe, txt: txt, clear: clear,
+      log: log, prog: prog, panel: panel,
+      FEATURES: FEATURES, STORAGE_OK: STORAGE_OK,
+      freshState: freshState, loadState: loadState,
+      saveState: saveState, clearState: clearState,
+      newRunId: newRunId, surfaceOf: surfaceOf, tests: tests
+    };
+
+    window.__boot('script 3 - core+state+tests', true);
+  } catch (e) {
+    window.__boot('script 3 - THREW: ' + (e.message || e), false);
+  }
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- SCRIPT 4 - RUNNER                                            -->
+<!-- ============================================================ -->
+<script>
+(function() {
+  try {
+    var I = window.DS_INTERNAL;
+    if (!I) { window.__boot('script 4 - DS_INTERNAL missing', false); return; }
+
+    var OUT = I.OUT;
+    var $ = I.$;
+    var log = I.log;
+    var txt = I.txt;
+    var clear = I.clear;
+    var prog = I.prog;
+    var panel = I.panel;
+    var surfaceOf = I.surfaceOf;
+    var tests = I.tests;
+    var loadState = I.loadState;
+    var saveState = I.saveState;
+    var clearState = I.clearState;
+    var freshState = I.freshState;
+    var newRunId = I.newRunId;
+    var nowMs = I.nowMs;
+
+    var TIMEOUT_MS = 1500;
+    var running = false;
+    var CURRENT_ID = null;
+
+    function isStale(id) { return id !== CURRENT_ID; }
+
+    function executeTest(src, tms, cb) {
+      var started = nowMs();
+      var done = false;
+      function finish(status, error) {
+        if (done) return;
+        done = true;
+        var now = nowMs();
+        cb({
+          status: status, startedAt: started, finishedAt: now,
+          elapsedMs: now - started,
+          error: error ? String((error && error.message) || error).slice(0, 300) : null
+        });
+      }
+      var timer = setTimeout(function() { finish(OUT.TIMEOUT, null); }, tms);
+      var res;
+      try { res = src(); }
+      catch (e) { clearTimeout(timer); finish(OUT.JS_ERROR, e); return; }
+      if (res && typeof res.then === 'function') {
+        res.then(
+          function() { clearTimeout(timer); finish(OUT.COMPLETED, null); },
+          function(e) { clearTimeout(timer); finish(OUT.JS_ERROR, e); }
+        );
+      } else {
+        clearTimeout(timer);
+        finish(OUT.COMPLETED, null);
+      }
+    }
+
+    function saveRecord(rid, rec) {
+      if (isStale(rid)) return;
+      var s = loadState();
+      if (s.runId !== rid) return;
+      s.tests.push(rec);
+      saveState(s);
+    }
+
+    function summarize(run) {
+      var c = { completed:0, js_error:0, timeout:0, interrupted:0, skipped:0 };
+      for (var i = 0; i < (run.tests || []).length; i++) {
+        var st = run.tests[i].status;
+        if (c[st] !== undefined) c[st]++;
+      }
+      var cand = null;
+      for (var j = 0; j < (run.tests || []).length; j++) {
+        if (run.tests[j].status === OUT.INTERRUPTED) { cand = run.tests[j]; break; }
+      }
+      return {
+        runId: run.runId, startedAt: run.startedAt, total: run.total,
+        counts: c,
+        candidateId: cand ? cand.id : null,
+        candidateSurface: cand ? cand.surface : null
+      };
+    }
+
+    function run(startIdx, opts) {
+      if (running) { log('busy'); return; }
+      opts = opts || {};
+      var resume = !!opts.resume;
+      var rid = resume ? loadState().runId : newRunId();
+      if (!rid) { log('no runId'); return; }
+
+      CURRENT_ID = rid;
+      running = true;
+
+      var list = tests();
+      var start = Math.max(0, Math.min(list.length, typeof startIdx === 'number' ? startIdx : 0));
+
+      var state;
+      if (resume) {
+        state = loadState();
+      } else {
+        state = freshState();
+        var prev = loadState();
+        if (prev.tests && prev.tests.length > 0) {
+          var ph = prev.history || [];
+          var dup = false;
+          for (var k = 0; k < ph.length; k++) if (ph[k].runId === prev.runId) { dup = true; break; }
+          var nh = [];
+          for (var m = 0; m < ph.length; m++) nh.push(ph[m]);
+          if (!dup) nh.push(summarize(prev));
+          while (nh.length > I.HISTORY_MAX) nh.shift();
+          state.history = nh;
+        }
+        state.runId = rid;
+        state.startedAt = nowMs();
+        state.total = list.length;
+      }
+      saveState(state);
+
+      log('run ' + rid + ' ' + (resume ? 'resume' : 'fresh') + ' ' + start + '/' + list.length);
+      txt($('out'), '');
+      clear($('box'));
+      prog(start / list.length);
+
+      function next(i) {
+        if (isStale(rid)) { log('invalidated'); running = false; return; }
+        if (i >= list.length) {
+          var s2 = loadState();
+          s2.total = list.length;
+          saveState(s2);
+          txt($('id'), '-');
+          txt($('stat'), 'run complete');
+          txt($('out'), '');
+          prog(1);
+          log('run ' + rid + ' complete');
+          running = false;
+          return;
+        }
+        var test = list[i];
+
+        if (typeof test.prereq === 'function') {
+          var ok = false;
+          try { ok = !!test.prereq(); } catch (e) { ok = false; }
+          if (!ok) {
+            saveRecord(rid, {
+              runId: rid, id: test.id, index: i, surface: surfaceOf(test.id),
+              status: OUT.SKIPPED, startedAt: nowMs(), finishedAt: nowMs(),
+              elapsedMs: 0, error: 'prereq failed'
+            });
+            txt($('id'), test.id);
+            txt($('stat'), 'skipped ' + (i + 1) + '/' + list.length);
+            txt($('out'), '-> skipped');
+            $('out').className = 'o-skipped';
+            log(test.id + ' skipped');
+            prog((i + 1) / list.length);
+            setTimeout(function() { next(i + 1); }, 10);
+            return;
+          }
+        }
+
+        saveRecord(rid, {
+          runId: rid, id: test.id, index: i, surface: surfaceOf(test.id),
+          status: OUT.RUNNING, startedAt: nowMs(),
+          finishedAt: null, elapsedMs: null, error: null
+        });
+
+        txt($('id'), test.id);
+     
