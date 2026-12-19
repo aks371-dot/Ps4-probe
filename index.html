@@ -2,189 +2,319 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>14.05 webkit entry — v6 ES5</title>
+<title>PS4 14.05 WebKit Entry — v7</title>
 <style>
-  body { margin:0; background:#000; color:#0f0; font-family:monospace;
-         padding:1rem; font-size:1rem; }
-  h1 { font-size:1.1rem; margin:0 0 0.6rem; color:#8f8; }
-  #id { font-size:2rem; color:#ff0; margin:0.3rem 0 0.7rem; word-break:break-all; }
-  #bar { height:0.8rem; background:#222; margin:0.4rem 0; }
-  #fill { height:100%; background:#0f0; width:0%; }
-  #stat { color:#8f8; margin:0.3rem 0 0.6rem; }
-  #outcome { font-size:1.05rem; margin:0.3rem 0 0.8rem; }
-  .out-completed  { color:#0f0; }
-  .out-js_error   { color:#fb0; }
-  .out-timeout    { color:#f80; }
-  .out-interrupted{ color:#f44; }
-  .out-skipped    { color:#999; }
-  .row { margin:0.5rem 0; display:flex; flex-wrap:wrap; gap:0.4rem; }
-  button { font-size:0.9rem; padding:0.5rem 0.95rem; background:#0f0;
-           color:#000; border:0; cursor:pointer; }
-  button.dark { background:#222; color:#0f0; border:1px solid #0f0; }
-  #log { white-space:pre-wrap; font-size:0.78rem; color:#8f8;
-         max-height:36vh; overflow:auto; background:#111; padding:0.5rem; }
-  #box { margin:0.5rem 0; }
-  .panel { background:#210; color:#f88; padding:0.6rem; margin:0.4rem 0;
-           border:1px solid #f44; font-size:0.88rem; }
-  .panel.ok   { background:#021; color:#8f8; border-color:#0f0; }
-  .panel.warn { background:#210; color:#fb0; border-color:#fb0; }
-  #import-area { width:100%; height:6rem; background:#111; color:#0f0;
-                 border:1px solid #0f0; font-family:monospace; font-size:0.75rem;
-                 padding:0.4rem; box-sizing:border-box; }
-  #features { font-size:0.7rem; color:#8a8; margin:0.5rem 0; }
-  .feat-ok { color:#0f0; } .feat-no { color:#f44; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: #0a0e14;
+  color: #c8e0c8;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  line-height: 1.4;
+}
+body {
+  padding: 12px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0a0e14 0%, #141a24 100%);
+}
+.header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 0 12px;
+  border-bottom: 1px solid #1a2a1a;
+  margin-bottom: 14px;
+}
+.logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #0f0 0%, #0af 100%);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #000; font-weight: bold; font-size: 18px;
+  flex-shrink: 0;
+}
+.title-block { flex: 1; }
+.title {
+  font-size: 14px; font-weight: bold;
+  color: #a8e0a0; letter-spacing: 1px; margin: 0;
+}
+.subtitle {
+  font-size: 10px; color: #5a7a5a; margin-top: 2px;
+}
+.boot-status {
+  padding: 8px 12px; border-radius: 6px;
+  font-size: 11px; margin-bottom: 12px;
+  background: #1a1f28; color: #808080;
+  border: 1px solid #2a2f38;
+}
+.boot-status.ok { color: #0f0; border-color: #0f0; background: #0a1a0a; }
+.boot-status.err { color: #f44; border-color: #f44; background: #1a0a0a; }
+.current-test {
+  background: #141a24;
+  border: 1px solid #2a3a2a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+.current-test .label {
+  font-size: 9px; color: #5a7a5a;
+  letter-spacing: 1px; margin-bottom: 4px;
+}
+#id {
+  font-size: 22px; color: #ff0; font-weight: bold;
+  word-break: break-all; text-shadow: 0 0 10px #ff04;
+}
+.progress-bar {
+  height: 8px; background: #1a2a1a; border-radius: 4px;
+  overflow: hidden; margin-bottom: 10px;
+}
+#fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0f0, #0af);
+  width: 0%; transition: width 0.15s;
+}
+.status-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 14px; padding: 0 4px;
+}
+#stat { color: #8f8; font-size: 11px; }
+#outcome { font-size: 13px; font-weight: bold; }
+.out-completed { color: #0f0; }
+.out-js_error { color: #fb0; }
+.out-timeout { color: #f80; }
+.out-interrupted { color: #f44; }
+.out-skipped { color: #888; }
+.section-label {
+  font-size: 10px; color: #5a7a5a;
+  letter-spacing: 1px;
+  margin: 14px 0 6px; padding-left: 2px;
+}
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px; margin-bottom: 8px;
+}
+.btn {
+  padding: 14px 10px;
+  background: #1a2a1a;
+  color: #a8e0a0;
+  border: 1px solid #2a4a2a;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  letter-spacing: 0.5px;
+  transition: all 0.15s;
+  min-height: 44px;
+  display: flex; align-items: center; justify-content: center;
+}
+.btn:hover, .btn:active {
+  background: #2a4a2a;
+  border-color: #4a7a4a;
+  color: #fff;
+}
+.btn.primary {
+  background: linear-gradient(135deg, #0f0 0%, #0a5 100%);
+  color: #000;
+  border-color: #0f0;
+  font-size: 14px;
+  grid-column: span 2;
+  min-height: 52px;
+}
+.btn.primary:hover {
+  background: linear-gradient(135deg, #2f2 0%, #1b6 100%);
+}
+.btn.danger { border-color: #a44; color: #f88; }
+.btn.danger:hover { background: #4a2a2a; border-color: #f44; color: #fff; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.import-row { margin: 8px 0; }
+#import-area {
+  width: 100%; height: 70px;
+  background: #0a0e14; color: #0f0;
+  border: 1px solid #2a4a2a; border-radius: 6px;
+  font-family: inherit; font-size: 10px; padding: 6px;
+  resize: vertical;
+}
+.panel {
+  background: #141a24; color: #c8e0c8;
+  border-left: 3px solid #2a4a2a;
+  padding: 10px 12px; margin: 8px 0; border-radius: 4px;
+  font-size: 11px;
+}
+.panel.ok { background: #0a1a0a; color: #8f8; border-left-color: #0f0; }
+.panel.warn { background: #1a1a0a; color: #fb0; border-left-color: #fb0; }
+.panel b { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.5px; }
+.log-section { margin-top: 14px; }
+#log {
+  background: #000; color: #8f8;
+  border: 1px solid #1a2a1a; border-radius: 6px;
+  padding: 8px; font-size: 10px;
+  max-height: 300px; overflow: auto;
+  white-space: pre-wrap; word-break: break-all; margin: 0;
+}
+#error-box {
+  background: #1a0a0a; color: #f88;
+  border: 1px solid #f44; border-radius: 6px;
+  padding: 10px; margin: 8px 0;
+  font-size: 11px; word-break: break-all;
+}
 </style>
 </head>
 <body>
-  <h1>14.05 webkit entry — v6 ES5</h1>
-  <div>current test:</div>
+
+<div class="header">
+  <div class="logo">D</div>
+  <div class="title-block">
+    <div class="title">PS4 14.05 WEBKIT ENTRY</div>
+    <div class="subtitle">v7 · ES5 · stress harness</div>
+  </div>
+</div>
+
+<div id="boot-status" class="boot-status">Booting...</div>
+
+<div class="current-test">
+  <div class="label">CURRENT TEST</div>
   <div id="id">—</div>
-  <div id="bar"><div id="fill"></div></div>
+</div>
+
+<div class="progress-bar"><div id="fill"></div></div>
+
+<div class="status-row">
   <div id="stat">idle</div>
   <div id="outcome"></div>
-  <div id="box"></div>
+</div>
 
-  <div class="row">
-    <button id="go">start fresh run</button>
-    <button id="cont" class="dark">resume</button>
-    <button id="repro" class="dark">repro candidate</button>
-    <button id="min" class="dark">minimize candidate</button>
-    <button id="reset" class="dark">reset</button>
-  </div>
-  <div class="row">
-    <button id="selftest" class="dark">run self-tests</button>
-    <button id="export" class="dark">export state</button>
-    <button id="import" class="dark">import state</button>
-    <button id="hist" class="dark">history</button>
-    <button id="feats" class="dark">features</button>
-  </div>
-  <textarea id="import-area" placeholder="paste state JSON here, then press IMPORT"></textarea>
-  <div id="features"></div>
+<div class="section-label">RUN</div>
+<div class="buttons">
+  <button class="btn primary" onclick="DS_start()">▶ START FRESH RUN</button>
+  <button class="btn" onclick="DS_resume()">↻ RESUME</button>
+  <button class="btn" onclick="DS_repro()">↺ REPRO</button>
+  <button class="btn" onclick="DS_minimize()">⤓ MINIMIZE</button>
+  <button class="btn danger" onclick="DS_reset()">✕ RESET</button>
+</div>
+
+<div class="section-label">DIAGNOSTICS</div>
+<div class="buttons">
+  <button class="btn" onclick="DS_selftest()">✓ SELF-TESTS</button>
+  <button class="btn" onclick="DS_features()">⚙ FEATURES</button>
+  <button class="btn" onclick="DS_history()">▤ HISTORY</button>
+</div>
+
+<div class="section-label">DATA</div>
+<div class="buttons">
+  <button class="btn" onclick="DS_export()">↑ EXPORT STATE</button>
+  <button class="btn" onclick="DS_import()">↓ IMPORT STATE</button>
+</div>
+
+<div class="import-row">
+  <textarea id="import-area" placeholder="Paste state JSON here, then press IMPORT"></textarea>
+</div>
+
+<div id="error-box" style="display:none"></div>
+
+<div class="section-label">LOG</div>
+<div class="log-section">
   <pre id="log"></pre>
+</div>
 
 <script>
+window.onerror = function(msg, src, line, col) {
+  try {
+    var eb = document.getElementById('error-box');
+    eb.style.display = 'block';
+    eb.textContent = 'JS ERROR: ' + msg + ' @ ' + line + ':' + col;
+  } catch (e) {}
+  return false;
+};
+
 (function() {
   'use strict';
 
-  var STORAGE_KEY = 'ps4_web_entry_v6';
+  var STORAGE_KEY = 'ps4_web_entry_v7';
   var TEST_TIMEOUT_MS = 1500;
-  var MAX_IMPORT_TESTS = 500;
-  var MAX_IMPORT_BYTES = 500000;
   var HISTORY_MAX = 5;
 
   var OUTCOMES = {
-    PENDING:'pending', RUNNING:'running', COMPLETED:'completed',
-    JS_ERROR:'js_error', TIMEOUT:'timeout', INTERRUPTED:'interrupted',
-    SKIPPED:'skipped'
+    PENDING: 'pending', RUNNING: 'running', COMPLETED: 'completed',
+    JS_ERROR: 'js_error', TIMEOUT: 'timeout', INTERRUPTED: 'interrupted', SKIPPED: 'skipped'
   };
-  var OUTCOME_KEYS = ['pending','running','completed','js_error','timeout','interrupted','skipped'];
-  var OUTCOME_SET = {};
-  (function(){ for (var i=0;i<OUTCOME_KEYS.length;i++) OUTCOME_SET[OUTCOME_KEYS[i]] = true; })();
 
+  function strRepeat(s, n) {
+    var out = '';
+    for (var i = 0; i < n; i++) out += s;
+    return out;
+  }
+  function safeRe(p, flags) {
+    try { return new RegExp(p, flags || ''); } catch (e) { return null; }
+  }
   function $(id) { return document.getElementById(id); }
+  function nowMs() { return (new Date()).getTime(); }
+
   var $id = $('id'), $stat = $('stat'), $fill = $('fill'), $log = $('log'),
       $outcome = $('outcome'), $box = $('box'), $importArea = $('import-area'),
-      $features = $('features');
+      $boot = $('boot-status');
 
   function log(msg) {
     var d = new Date();
-    var p = function(n){ return n < 10 ? '0' + n : '' + n; };
+    var p = function(n) { return n < 10 ? '0' + n : '' + n; };
     var ts = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
-    $log.textContent = '[' + ts + '] ' + msg + '\n' + $log.textContent;
+    if ($log) $log.textContent = '[' + ts + '] ' + msg + '\n' + $log.textContent;
   }
-  function setText(el, s) { el.textContent = s; }
-  function clearChildren(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function setText(el, s) { if (el) el.textContent = s; }
+  function clearChildren(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
   function showPanel(kind, title, lines) {
+    if (!$box) return;
     clearChildren($box);
     var p = document.createElement('div');
     p.className = 'panel' + (kind === 'ok' ? ' ok' : kind === 'warn' ? ' warn' : '');
     var t = document.createElement('b'); t.textContent = title; p.appendChild(t);
-    for (var i=0;i<lines.length;i++) {
-      p.appendChild(document.createElement('br'));
+    for (var i = 0; i < lines.length; i++) {
       p.appendChild(document.createTextNode(lines[i]));
+      if (i < lines.length - 1) p.appendChild(document.createElement('br'));
     }
     $box.appendChild(p);
   }
   function setProg(p) {
     if (p < 0) p = 0; if (p > 1) p = 1;
-    $fill.style.width = (p * 100).toFixed(1) + '%';
+    if ($fill) $fill.style.width = (p * 100).toFixed(1) + '%';
   }
 
-  // ── feature detection (no syntax that could fail parse) ────
   var features = {
-    'Promise': typeof Promise !== 'undefined',
-    'Proxy': typeof Proxy !== 'undefined',
-    'WebAssembly': typeof WebAssembly !== 'undefined',
-    'structuredClone': typeof structuredClone !== 'undefined',
-    'SharedArrayBuffer': typeof SharedArrayBuffer !== 'undefined',
-    'Worker': typeof Worker !== 'undefined',
-    'fetch': typeof fetch !== 'undefined',
-    'localStorage': false,
-    'regex_unicode': false,
-    'regex_lookbehind': false,
-    'regex_sticky': false
+    Promise: typeof Promise !== 'undefined',
+    Proxy: typeof Proxy !== 'undefined',
+    WebAssembly: typeof WebAssembly !== 'undefined',
+    structuredClone: typeof structuredClone !== 'undefined',
+    SharedArrayBuffer: typeof SharedArrayBuffer !== 'undefined',
+    localStorage: false,
+    repeat: false,
+    regex_unicode: false,
+    regex_lookbehind: false,
+    regex_sticky: false
   };
-  try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); features['localStorage'] = true; } catch (e) {}
-  try { new RegExp('a', 'u'); features['regex_unicode'] = true; } catch (e) {}
-  try { new RegExp('(?<=a)b'); features['regex_lookbehind'] = true; } catch (e) {}
-  try { new RegExp('a', 'y'); features['regex_sticky'] = true; } catch (e) {}
+  try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); features.localStorage = true; } catch (e) {}
+  try { features.repeat = ('a'.repeat ? true : false); } catch (e) {}
+  try { new RegExp('a', 'u'); features.regex_unicode = true; } catch (e) {}
+  try { new RegExp('(?<=a)b'); features.regex_lookbehind = true; } catch (e) {}
+  try { new RegExp('a', 'y'); features.regex_sticky = true; } catch (e) {}
 
-  window.__FEATURES__ = features;
-
-  (function renderFeatures() {
-    var parts = [];
-    for (var k in features) if (features.hasOwnProperty(k)) {
-      var cls = features[k] ? 'feat-ok' : 'feat-no';
-      parts.push('<span class="' + cls + '">' + k + ': ' + (features[k] ? 'yes' : 'no') + '</span>');
-    }
-    $features.innerHTML = parts.join(' &nbsp; ');
-  })();
-
-  if (!features['Promise']) {
-    var p = document.createElement('pre');
-    p.style.color = '#f44';
-    p.style.fontSize = '1.1rem';
-    p.textContent = 'CRITICAL: no Promise support — harness cannot run.';
-    document.body.insertBefore(p, document.body.firstChild);
-  }
-
-  // ── state ────────────────────────────────────────────────────
-  var STORAGE_OK = features['localStorage'];
+  var STORAGE_OK = features.localStorage;
 
   function freshState() {
-    return { version: 6, runId: null, startedAt: null, total: 0,
+    return { version: 7, runId: null, startedAt: null, total: 0,
              tests: [], history: [], lastNotifiedInterrupted: null };
   }
   function validateState(obj) {
     if (!obj || typeof obj !== 'object') return { ok:false, error:'not object' };
-    if (obj.version !== 6) return { ok:false, error:'version mismatch' };
-    if (obj.runId !== null && obj.runId !== undefined && typeof obj.runId !== 'string')
-      return { ok:false, error:'bad runId' };
-    if (obj.runId && obj.runId.length > 100) return { ok:false, error:'runId long' };
+    if (obj.version !== 7) return { ok:false, error:'version mismatch' };
     if (!Array.isArray(obj.tests)) return { ok:false, error:'tests not array' };
-    if (obj.tests.length > MAX_IMPORT_TESTS) return { ok:false, error:'too many' };
-    if (typeof obj.total !== 'number' || obj.total < 0 || obj.total > 100000)
-      return { ok:false, error:'bad total' };
-    var i;
-    for (i = 0; i < obj.tests.length; i++) {
+    if (obj.tests.length > 500) return { ok:false, error:'too many' };
+    if (typeof obj.total !== 'number' || obj.total < 0) return { ok:false, error:'bad total' };
+    for (var i = 0; i < obj.tests.length; i++) {
       var t = obj.tests[i];
       if (!t || typeof t !== 'object') return { ok:false, error:'test[' + i + ']' };
-      if (typeof t.id !== 'string' || !t.id || t.id.length > 200)
-        return { ok:false, error:'test[' + i + '] id' };
-      if (typeof t.index !== 'number' || t.index < 0 || t.index > 10000)
-        return { ok:false, error:'test[' + i + '] index' };
-      if (!OUTCOME_SET[t.status]) return { ok:false, error:'test[' + i + '] status' };
-      if (t.error !== null && t.error !== undefined && typeof t.error !== 'string')
-        return { ok:false, error:'test[' + i + '] error' };
-      if (t.error && t.error.length > 500) return { ok:false, error:'test[' + i + '] error len' };
-    }
-    if (!Array.isArray(obj.history)) return { ok:false, error:'history' };
-    if (obj.history.length > HISTORY_MAX) return { ok:false, error:'history too long' };
-    for (i = 0; i < obj.history.length; i++) {
-      var h = obj.history[i];
-      if (!h || typeof h !== 'object') return { ok:false, error:'hist[' + i + ']' };
-      if (typeof h.total !== 'number' || h.total < 0) return { ok:false, error:'hist[' + i + '] total' };
-      if (!h.counts || typeof h.counts !== 'object') return { ok:false, error:'hist[' + i + '] counts' };
+      if (typeof t.id !== 'string' || !t.id) return { ok:false, error:'test[' + i + '] id' };
+      if (typeof t.index !== 'number') return { ok:false, error:'test[' + i + '] index' };
     }
     return { ok: true };
   }
@@ -209,183 +339,173 @@
   }
 
   function newRunId() {
-    return 'r' + (new Date()).getTime().toString(36) + Math.random().toString(36).slice(2, 8);
+    return 'r' + nowMs().toString(36) + Math.random().toString(36).slice(2, 8);
   }
   var CURRENT_RUN_ID = null;
   function isStale(myRunId) { return myRunId !== CURRENT_RUN_ID; }
 
-  // ── tests — all regex built with new RegExp, in try/catch ──
-  function safeRe(pattern, flags) {
-    try { return new RegExp(pattern, flags || ''); }
-    catch (e) { return null; }
+  function surfaceOf(id) {
+    if (id.indexOf('re_') === 0) return 'regex-jit';
+    if (id.indexOf('ta_') === 0) return 'typed-array';
+    if (id.indexOf('wasm_') === 0) return 'wasm-validator';
+    if (id.indexOf('promise_') === 0) return 'promise-microtask';
+    if (id.indexOf('proxy_') === 0) return 'proxy-reflect';
+    if (id.indexOf('clone_') === 0) return 'structured-clone';
+    if (id.indexOf('object_') === 0) return 'object-graph';
+    if (id.indexOf('json_') === 0) return 'json-parser';
+    if (id.indexOf('func_') === 0) return 'function-engine';
+    if (id.indexOf('self_') === 0) return 'self-test';
+    return 'other';
   }
 
   function tests() {
     var T = [];
-    var i;
+    var rep = strRepeat;
 
-    // regex surface
-    T.push({ id:'re_backtrack_paren', src:function(){ return /(a+)+$/.test('a'.repeat(40) + 'b'); }});
-    T.push({ id:'re_backtrack_class', src:function(){ return /(x+x+)+y/.test('x'.repeat(200)); }});
-    T.push({ id:'re_quant_huge', src:function(){ var r = safeRe('a{1000000}'); return r ? r.test('a'.repeat(10)) : null; }});
-    T.push({ id:'re_quant_nested_big', src:function(){ var r = safeRe('(a|b){50000}c'); return r ? r.test('a'.repeat(60000)) : null; }});
-    T.push({ id:'re_lookahead_cap', src:function(){ var r = safeRe('(?=(a+))a*b\\1'); return r ? r.test('a'.repeat(100)) : null; }});
-    T.push({ id:'re_backref_many', src:function(){ return /(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)\1\2\3\4\5\6\7\8\9\10/.test('abcdefghijabcdefghij'); }});
-    T.push({ id:'re_unicode_prop', prereq:function(){ return features['regex_unicode']; },
-      src:function(){ var r = safeRe('\\p{L}+', 'u'); return r ? r.test('a'.repeat(100000)) : null; }});
-    T.push({ id:'re_charclass_big', src:function(){ var r = safeRe('[\\u0000-\\uffff]{100000}'); return r ? r.test('a'.repeat(100000)) : null; }});
-    T.push({ id:'re_lookbehind', prereq:function(){ return features['regex_lookbehind']; },
-      src:function(){ var r = safeRe('(?<=a{100})b'); return r ? r.test('a'.repeat(100) + 'b') : null; }});
-    T.push({ id:'re_sticky', prereq:function(){ return features['regex_sticky']; },
-      src:function(){ var r = safeRe('a', 'y'); if (!r) return null; r.lastIndex = 0; return r.test('aaa'); }});
-    T.push({ id:'re_split_big', src:function(){ return 'a'.repeat(100000).split(/(a)/); }});
-    T.push({ id:'re_replace_fn', src:function(){ return 'a'.repeat(50000).replace(/a/g, function(m){ return m + m; }); }});
+    T.push({ id:'re_backtrack_paren', src:function() { return /(a+)+$/.test(rep('a', 40) + 'b'); } });
+    T.push({ id:'re_backtrack_class', src:function() { return /(x+x+)+y/.test(rep('x', 200)); } });
+    T.push({ id:'re_quant_huge', src:function() { var r = safeRe('a{1000000}'); return r ? r.test(rep('a', 10)) : null; } });
+    T.push({ id:'re_quant_nested_big', src:function() { var r = safeRe('(a|b){50000}c'); return r ? r.test(rep('a', 60000)) : null; } });
+    T.push({ id:'re_lookahead_cap', src:function() { var r = safeRe('(?=(a+))a*b\\1'); return r ? r.test(rep('a', 100)) : null; } });
+    T.push({ id:'re_backref_many', src:function() { return /(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)\1\2\3\4\5\6\7\8\9\10/.test('abcdefghijabcdefghij'); } });
+    T.push({ id:'re_unicode_prop', prereq:function() { return features.regex_unicode; }, src:function() { var r = safeRe('\\p{L}+', 'u'); return r ? r.test(rep('a', 100000)) : null; } });
+    T.push({ id:'re_charclass_big', src:function() { var r = safeRe('[\\u0000-\\uffff]{100000}'); return r ? r.test(rep('a', 100000)) : null; } });
+    T.push({ id:'re_lookbehind', prereq:function() { return features.regex_lookbehind; }, src:function() { var r = safeRe('(?<=a{100})b'); return r ? r.test(rep('a', 100) + 'b') : null; } });
+    T.push({ id:'re_sticky', prereq:function() { return features.regex_sticky; }, src:function() { var r = safeRe('a', 'y'); if (!r) return null; r.lastIndex = 0; return r.test('aaa'); } });
+    T.push({ id:'re_split_big', src:function() { return rep('a', 100000).split(/(a)/); } });
+    T.push({ id:'re_replace_fn', src:function() { return rep('a', 50000).replace(/a/g, function(m) { return m + m; }); } });
 
-    // typed arrays
-    T.push({ id:'ta_detach_race', prereq:function(){ return features['structuredClone']; },
-      src:function() {
-        var b = new ArrayBuffer(65536);
-        var v = new Uint8Array(b);
-        try { structuredClone(b, { transfer: [b] }); } catch (_) {}
-        return v[0];
-      }});
+    T.push({ id:'ta_detach_race', prereq:function() { return features.structuredClone; }, src:function() {
+      var b = new ArrayBuffer(65536);
+      var v = new Uint8Array(b);
+      try { structuredClone(b, { transfer: [b] }); } catch (_) {}
+      return v[0];
+    } });
     T.push({ id:'ta_rebind_chain', src:function() {
       var b = new ArrayBuffer(4096);
       var v = new Uint8Array(b);
       for (var i = 0; i < 50; i++) v = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
       return v.length;
-    }});
+    } });
     T.push({ id:'ta_subarray_huge', src:function() {
       return new Uint8Array(new ArrayBuffer(1048576)).subarray(0, 524288);
-    }});
-    T.push({ id:'ta_shared_buffer', prereq:function(){ return features['SharedArrayBuffer']; },
-      src:function() {
-        var b = new SharedArrayBuffer(1048576);
-        return new Uint8Array(b).length;
-      }});
+    } });
+    T.push({ id:'ta_shared_buffer', prereq:function() { return features.SharedArrayBuffer; }, src:function() {
+      var b = new SharedArrayBuffer(1048576);
+      return new Uint8Array(b).length;
+    } });
 
-    // wasm
-    T.push({ id:'wasm_bad_magic', prereq:function(){ return features['WebAssembly']; },
-      src:function() { return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0,0])).catch(function(){}); }});
-    T.push({ id:'wasm_bad_section_len', prereq:function(){ return features['WebAssembly']; },
-      src:function() { return WebAssembly.compile(new Uint8Array([
+    T.push({ id:'wasm_bad_magic', prereq:function() { return features.WebAssembly; }, src:function() {
+      return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0,0])).catch(function() {});
+    } });
+    T.push({ id:'wasm_bad_section_len', prereq:function() { return features.WebAssembly; }, src:function() {
+      return WebAssembly.compile(new Uint8Array([
         0,97,115,109,1,0,0,0, 1,4,1,0x60,0,0, 10,0xFF,0xFF,0xFF,0xFF,0x0F
-      ])).catch(function(){}); }});
-    T.push({ id:'wasm_empty', prereq:function(){ return features['WebAssembly']; },
-      src:function() { return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0])).catch(function(){}); }});
-    T.push({ id:'wasm_many_types', prereq:function(){ return features['WebAssembly']; },
-      src:function() {
-        var buf = new Uint8Array(4 + 1024);
-        buf.set([0,97,115,109,1,0,0,0], 0);
-        buf[4] = 1; buf[5] = 0x80; buf[6] = 0x08; buf[7] = 0;
-        buf[8] = 0;
-        return WebAssembly.compile(buf).catch(function(){});
-      }});
+      ])).catch(function() {});
+    } });
+    T.push({ id:'wasm_empty', prereq:function() { return features.WebAssembly; }, src:function() {
+      return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0])).catch(function() {});
+    } });
+    T.push({ id:'wasm_many_types', prereq:function() { return features.WebAssembly; }, src:function() {
+      var buf = new Uint8Array(4 + 1024);
+      buf.set([0,97,115,109,1,0,0,0], 0);
+      buf[4] = 1; buf[5] = 0x80; buf[6] = 0x08; buf[7] = 0;
+      buf[8] = 0;
+      return WebAssembly.compile(buf).catch(function() {});
+    } });
 
-    // promise
     T.push({ id:'promise_chain_1e5', src:function() {
       var p = Promise.resolve(0);
-      for (var i = 0; i < 100000; i++) p = p.then(function(x){ return x + 1; });
+      for (var i = 0; i < 100000; i++) p = p.then(function(x) { return x + 1; });
       return p;
-    }});
+    } });
     T.push({ id:'promise_all_10k', src:function() {
       var arr = [];
       for (var i = 0; i < 10000; i++) arr.push(Promise.resolve(i));
       return Promise.all(arr);
-    }});
+    } });
     T.push({ id:'promise_then_return_self', src:function() {
       var p = Promise.resolve();
-      for (var i = 0; i < 1000; i++) p = p.then(function(){ return p; });
-      return Promise.race([p, new Promise(function(r){ setTimeout(r, 0); })]);
-    }});
+      for (var i = 0; i < 1000; i++) p = p.then(function() { return p; });
+      return Promise.race([p, new Promise(function(r) { setTimeout(r, 0); })]);
+    } });
 
-    // proxy
-    T.push({ id:'proxy_revoke_race', prereq:function(){ return features['Proxy']; },
-      src:function() {
-        var r = Proxy.revocable({}, {});
-        r.revoke();
-        try { Object.keys(r.proxy); } catch (_) {}
-      }});
-    T.push({ id:'proxy_chain_100', prereq:function(){ return features['Proxy']; },
-      src:function() {
-        var p = { a: 1 };
-        for (var i = 0; i < 100; i++) {
-          var prev = p;
-          p = new Proxy(prev, { get: function(t, k){ return t[k]; } });
-        }
-        return p.a;
-      }});
-    T.push({ id:'proxy_get_trap_throw', prereq:function(){ return features['Proxy']; },
-      src:function() {
-        var p = new Proxy({}, { get: function(){ throw new Error('x'); } });
-        try { return p.foo; } catch (_) { return 0; }
-      }});
+    T.push({ id:'proxy_revoke_race', prereq:function() { return features.Proxy; }, src:function() {
+      var r = Proxy.revocable({}, {});
+      r.revoke();
+      try { Object.keys(r.proxy); } catch (_) {}
+    } });
+    T.push({ id:'proxy_chain_100', prereq:function() { return features.Proxy; }, src:function() {
+      var p = { a: 1 };
+      for (var i = 0; i < 100; i++) {
+        var prev = p;
+        p = new Proxy(prev, { get: function(t, k) { return t[k]; } });
+      }
+      return p.a;
+    } });
+    T.push({ id:'proxy_get_trap_throw', prereq:function() { return features.Proxy; }, src:function() {
+      var p = new Proxy({}, { get: function() { throw new Error('x'); } });
+      try { return p.foo; } catch (_) { return 0; }
+    } });
 
-    // structuredClone
-    T.push({ id:'clone_deep_chain', prereq:function(){ return features['structuredClone']; },
-      src:function() {
-        var a = {}; var cur = a;
-        for (var i = 0; i < 1000; i++) { cur.next = {}; cur = cur.next; }
-        structuredClone(a);
-      }});
-    T.push({ id:'clone_cyclic', prereq:function(){ return features['structuredClone']; },
-      src:function() { var a = {}; a.self = a; structuredClone(a); }});
+    T.push({ id:'clone_deep_chain', prereq:function() { return features.structuredClone; }, src:function() {
+      var a = {}; var cur = a;
+      for (var i = 0; i < 1000; i++) { cur.next = {}; cur = cur.next; }
+      structuredClone(a);
+    } });
+    T.push({ id:'clone_cyclic', prereq:function() { return features.structuredClone; }, src:function() {
+      var a = {}; a.self = a; structuredClone(a);
+    } });
 
-    // object graph
     T.push({ id:'object_freeze_chain', src:function() {
       var o = { x: 1 };
       for (var i = 0; i < 100; i++) o = Object.freeze(Object.create(o));
       return o.x;
-    }});
+    } });
 
-    // json
     T.push({ id:'json_deep_5000', src:function() {
-      var s = '['.repeat(5000) + ']'.repeat(5000);
+      var s = rep('[', 5000) + rep(']', 5000);
       try { JSON.parse(s); } catch (_) {}
-    }});
+    } });
     T.push({ id:'json_huge_number', src:function() {
-      try { JSON.parse('1e' + '9'.repeat(1000)); } catch (_) {}
-    }});
+      try { JSON.parse('1e' + rep('9', 1000)); } catch (_) {}
+    } });
 
-    // function engine
     T.push({ id:'func_tostring_many', src:function() {
-      var f = function(){ return 1; };
+      var f = function() { return 1; };
       for (var i = 0; i < 1000; i++) f.toString();
       return f();
-    }});
+    } });
     T.push({ id:'func_new_chain', src:function() {
-      var f = function(){};
+      var f = function() {};
       for (var i = 0; i < 50; i++) f = new Function('return ' + f.toString());
       return f();
-    }});
+    } });
 
     return T;
   }
 
-  // ── executeTest — callback based, no async/await ────────────
   function executeTest(src, timeoutMs, cb) {
-    var startedAt = (new Date()).getTime();
+    var startedAt = nowMs();
     var settled = false;
     function finish(status, error) {
       if (settled) return;
       settled = true;
-      var now = (new Date()).getTime();
+      var now = nowMs();
       cb({
-        status: status,
-        startedAt: startedAt,
-        finishedAt: now,
+        status: status, startedAt: startedAt, finishedAt: now,
         elapsedMs: now - startedAt,
         error: error ? String((error && error.message) || error).slice(0, 400) : null
       });
     }
-    var timer = setTimeout(function(){ finish(OUTCOMES.TIMEOUT, null); }, timeoutMs);
+    var timer = setTimeout(function() { finish(OUTCOMES.TIMEOUT, null); }, timeoutMs);
     var res;
     try { res = src(); }
     catch (e) { clearTimeout(timer); finish(OUTCOMES.JS_ERROR, e); return; }
     if (res && typeof res.then === 'function') {
       res.then(
-        function(){ clearTimeout(timer); finish(OUTCOMES.COMPLETED, null); },
-        function(e){ clearTimeout(timer); finish(OUTCOMES.JS_ERROR, e); }
+        function() { clearTimeout(timer); finish(OUTCOMES.COMPLETED, null); },
+        function(e) { clearTimeout(timer); finish(OUTCOMES.JS_ERROR, e); }
       );
     } else {
       clearTimeout(timer);
@@ -393,7 +513,6 @@
     }
   }
 
-  // ── run loop ────────────────────────────────────────────────
   var running = false;
 
   function saveRecord(myRunId, record) {
@@ -405,7 +524,7 @@
   }
 
   function summarize(run) {
-    var counts = { completed:0, js_error:0, timeout:0, interrupted:0, skipped:0, running:0, pending:0 };
+    var counts = { completed:0, js_error:0, timeout:0, interrupted:0, skipped:0 };
     for (var i = 0; i < (run.tests || []).length; i++) {
       var t = run.tests[i];
       if (t.status in counts) counts[t.status]++;
@@ -422,20 +541,6 @@
     };
   }
 
-  function surfaceOf(id) {
-    if (id.indexOf('re_') === 0) return 'regex-jit';
-    if (id.indexOf('ta_') === 0) return 'typed-array';
-    if (id.indexOf('wasm_') === 0) return 'wasm-validator';
-    if (id.indexOf('promise_') === 0) return 'promise-microtask';
-    if (id.indexOf('proxy_') === 0) return 'proxy-reflect';
-    if (id.indexOf('clone_') === 0) return 'structured-clone';
-    if (id.indexOf('object_') === 0) return 'object-graph';
-    if (id.indexOf('json_') === 0) return 'json-parser';
-    if (id.indexOf('func_') === 0) return 'function-engine';
-    if (id.indexOf('self_') === 0) return 'self-test';
-    return 'other';
-  }
-
   function run(startIndex, opts) {
     if (running) { log('already running'); return; }
     opts = opts || {};
@@ -446,31 +551,4 @@
     CURRENT_RUN_ID = myRunId;
     running = true;
 
-    var list = tests();
-    var start = Math.max(0, Math.min(list.length, typeof startIndex === 'number' ? startIndex : 0));
-
-    var state;
-    if (resume) {
-      state = loadState();
-    } else {
-      state = freshState();
-      var prev = loadState();
-      if (prev.tests && prev.tests.length > 0) {
-        var prevHist = Array.isArray(prev.history) ? prev.history : [];
-        var already = false;
-        for (var k = 0; k < prevHist.length; k++) if (prevHist[k].runId === prev.runId) { already = true; break; }
-        state.history = already ? prevHist : prevHist.concat([summarize(prev)]).slice(-HISTORY_MAX);
-      }
-      state.runId = myRunId;
-      state.startedAt = (new Date()).getTime();
-      state.total = list.length;
-    }
-    saveState(state);
-
-    log('run ' + myRunId + ' ' + (resume ? '(resume)' : '(fresh)') + ' start ' + start + '/' + list.length);
-    setText($outcome, '');
-    clearChildren($box);
-    setProg(start / list.length);
-
-    function next(i) {
-      if (isStale(myRunId)) { log('run 
+    var list = tests(
