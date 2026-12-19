@@ -2,199 +2,210 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>PS4 14.05 Entry - v9</title>
+<title>PS4 14.05 entry - v11</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#0a0e14;color:#c8e0c8;
-  font-family:'Courier New',monospace;font-size:14px;line-height:1.4}
-body{padding:10px}
-h1{font-size:14px;margin:0 0 8px;color:#a8e0a0;letter-spacing:1px}
-#diag{background:#101418;border:1px solid #2a3a2a;border-radius:6px;
-  padding:8px;margin-bottom:10px;font-size:10px;white-space:pre-wrap;
-  max-height:150px;overflow:auto;color:#8f8}
-#diag.bad{border-color:#f44}
-.step-ok{color:#0f0}
-.step-fail{color:#f44}
-#boot{background:#1a1f28;padding:8px 10px;border-radius:6px;
-  font-size:11px;margin-bottom:8px;border:1px solid #2a2f38}
-#boot.ok{color:#0f0;border-color:#0f0;background:#0a1a0a}
-#boot.err{color:#f44;border-color:#f44;background:#1a0a0a}
-#err{background:#1a0a0a;color:#f88;border:1px solid #f44;border-radius:6px;
-  padding:8px;margin:6px 0;font-size:11px;word-break:break-all;display:none}
-.box{background:#141a24;border:1px solid #2a3a2a;border-radius:8px;
-  padding:8px 12px;margin:6px 0}
-.label{font-size:9px;color:#5a7a5a;letter-spacing:1px;margin-bottom:3px}
-#id{font-size:20px;color:#ff0;font-weight:bold;word-break:break-all}
-.bar{height:6px;background:#1a2a1a;border-radius:3px;overflow:hidden;margin:6px 0}
-#fill{height:100%;background:#0f0;width:0%}
+html,body{margin:0;padding:0;background:#06080c;color:#c8e0c8;
+  font-family:'Courier New',monospace;font-size:14px}
+body{padding:16px;min-height:100vh;
+  background:radial-gradient(ellipse at top,#101820 0%,#06080c 70%)}
+h1{font-size:14px;margin:0 0 4px;color:#8f8;letter-spacing:2px;text-align:center}
+.sub{font-size:10px;color:#4a6a4a;text-align:center;margin-bottom:20px;letter-spacing:1px}
+#big-btn{display:block;width:100%;padding:26px 16px;
+  background:linear-gradient(135deg,#0f0 0%,#08a050 100%);
+  color:#000;border:0;border-radius:14px;
+  font-family:inherit;font-size:20px;font-weight:bold;letter-spacing:2px;
+  cursor:pointer;box-shadow:0 0 30px rgba(0,255,0,0.4);transition:all 0.2s}
+#big-btn:active{transform:scale(0.97)}
+#big-btn:disabled{background:#333;color:#666;box-shadow:none;cursor:default}
+#big-btn.running{background:linear-gradient(135deg,#ff0 0%,#fa0 100%);
+  box-shadow:0 0 30px rgba(255,255,0,0.5)}
+#big-btn.done{background:linear-gradient(135deg,#08a 0%,#05f 100%);
+  color:#fff;box-shadow:0 0 30px rgba(0,150,255,0.5)}
+#big-btn.fail{background:linear-gradient(135deg,#f44 0%,#a00 100%);
+  color:#fff;box-shadow:0 0 30px rgba(255,0,0,0.5)}
+
+#chain{background:#0a1016;border:1px solid #1a2a1a;border-radius:10px;
+  padding:12px;margin:16px 0;font-size:11px;line-height:1.7}
+.step{padding:4px 0;color:#666}
+.step .icon{display:inline-block;width:18px;font-weight:bold}
+.step.wait{color:#666}
+.step.run{color:#ff0}
+.step.ok{color:#0f0}
+.step.fail{color:#f44}
+.step.skip{color:#fa0}
+.step .detail{color:#4a6a4a;font-size:10px;margin-left:24px}
+
+#current{background:#101820;border:1px solid #2a3a2a;border-radius:8px;
+  padding:10px;margin:10px 0}
+#current .label{font-size:9px;color:#4a6a4a;letter-spacing:1px;margin-bottom:3px}
+#id{font-size:18px;color:#ff0;font-weight:bold;word-break:break-all}
+.bar{height:5px;background:#1a2a1a;border-radius:3px;overflow:hidden;margin:8px 0}
+#fill{height:100%;background:linear-gradient(90deg,#0f0,#0af);width:0%;transition:width 0.2s}
 #stat{color:#8f8;font-size:11px;margin:4px 0}
 #out{font-size:12px;font-weight:bold;margin:4px 0}
 .o-completed{color:#0f0}.o-js_error{color:#fb0}.o-timeout{color:#f80}
 .o-interrupted{color:#f44}.o-skipped{color:#888}
-.btns{margin:6px 0}
-.btn{display:inline-block;width:48%;margin:0 1% 6px 0;padding:12px 6px;
-  background:#1a2a1a;color:#a8e0a0;border:1px solid #2a4a2a;border-radius:6px;
-  font-size:11px;font-family:inherit;font-weight:bold;cursor:pointer;
-  text-align:center;vertical-align:top}
-.btn:active,.btn:hover{background:#2a4a2a;border-color:#4a7a4a;color:#fff}
-.btn.primary{display:block;width:100%;margin:0 0 6px 0;
-  background:#0f0;color:#000;border-color:#0f0;font-size:13px}
-#features{font-size:10px;margin:6px 0}
-.f-ok{color:#0f0;margin-right:6px}.f-no{color:#f44;margin-right:6px}
-#log{background:#000;color:#8f8;border:1px solid #1a2a1a;border-radius:6px;
-  padding:6px;font-size:10px;max-height:200px;overflow:auto;
-  white-space:pre-wrap;word-break:break-all;margin:0}
+
+#result{background:#0a1016;border:2px solid #2a4a2a;border-radius:10px;
+  padding:14px;margin:12px 0;font-size:12px;display:none;white-space:pre-wrap}
+#result.ok{border-color:#0f0;background:#0a1a0a;color:#8f8}
+#result.warn{border-color:#fb0;background:#1a1a0a;color:#fb0}
+#result.fail{border-color:#f44;background:#1a0a0a;color:#f88}
+
+#mini-log{background:#000;color:#8f8;border:1px solid #1a2a1a;border-radius:6px;
+  padding:6px;font-size:9px;max-height:120px;overflow:auto;
+  white-space:pre-wrap;word-break:break-all;margin:10px 0 0}
+
+#err{background:#1a0a0a;color:#f88;border:1px solid #f44;border-radius:6px;
+  padding:8px;margin:8px 0;font-size:11px;display:none;word-break:break-all}
+#diag-toggle{background:none;border:1px solid #2a3a2a;color:#5a7a5a;
+  font-family:inherit;font-size:10px;padding:6px 10px;border-radius:6px;
+  cursor:pointer;display:block;width:100%;margin-top:14px}
+#diag{display:none;background:#0a1016;border:1px solid #2a3a2a;
+  border-radius:6px;padding:8px;margin-top:6px;font-size:10px;
+  white-space:pre-wrap;color:#8f8;max-height:200px;overflow:auto}
 </style>
 </head>
 <body>
-<h1>PS4 14.05 WEBKIT ENTRY - v9</h1>
-<div id="boot">booting...</div>
-<div id="diag">waiting for diagnostics...</div>
-<div id="err"></div>
 
-<div class="box">
+<h1>PS4 14.05 ENTRY</h1>
+<div class="sub">diagnostic harness - v11</div>
+
+<button id="big-btn" onclick="DS_jailbreak()">START PROBE</button>
+
+<div id="chain"></div>
+
+<div id="current">
   <div class="label">CURRENT TEST</div>
   <div id="id">-</div>
-</div>
-<div class="bar"><div id="fill"></div></div>
-<div id="stat">idle</div>
-<div id="out"></div>
-
-<div class="btns">
-  <button class="btn primary" onclick="DS_start()">START FRESH RUN</button>
-  <button class="btn" onclick="DS_resume()">RESUME</button>
-  <button class="btn" onclick="DS_repro()">REPRO</button>
-  <button class="btn" onclick="DS_minimize()">MINIMIZE</button>
-  <button class="btn" onclick="DS_reset()">RESET</button>
-</div>
-<div class="btns">
-  <button class="btn" onclick="DS_selftest()">SELF-TESTS</button>
-  <button class="btn" onclick="DS_features()">FEATURES</button>
-  <button class="btn" onclick="DS_history()">HISTORY</button>
-  <button class="btn" onclick="DS_export()">EXPORT</button>
-  <button class="btn" onclick="DS_import()">IMPORT</button>
+  <div class="bar"><div id="fill"></div></div>
+  <div id="stat">idle</div>
+  <div id="out"></div>
 </div>
 
-<textarea id="import-area" style="width:100%;height:60px;background:#0a0e14;
-  color:#0f0;border:1px solid #2a4a2a;border-radius:6px;font-family:inherit;
-  font-size:10px;padding:4px" placeholder="paste state JSON"></textarea>
+<div id="result"></div>
+<div id="err"></div>
 
-<div id="box"></div>
-<div id="features"></div>
-<pre id="log"></pre>
+<button id="diag-toggle" onclick="DS_toggleDiag()">show diagnostics</button>
+<div id="diag"></div>
 
-<!-- ============================================================ -->
-<!-- SCRIPT 1 - BOOTSTRAP + DIAG                                  -->
-<!-- ============================================================ -->
-<script>
-window.__diag = [];
-window.__boot = function(msg, ok) {
-  var tag = ok ? 'OK' : 'FAIL';
-  window.__diag.push('[' + tag + '] ' + msg);
-  var el = document.getElementById('diag');
-  if (el) {
-    var html = '';
-    for (var i = 0; i < window.__diag.length; i++) {
-      var line = window.__diag[i];
-      var cls = line.indexOf('[OK]') === 0 ? 'step-ok' : 'step-fail';
-      html += '<span class="' + cls + '">' + line + '</span>\n';
-    }
-    el.innerHTML = html;
-    if (!ok) el.className = 'bad';
-  }
-  var bs = document.getElementById('boot');
-  if (bs) {
-    if (ok) { bs.className = 'ok'; bs.textContent = 'boot ' + window.__diag.length + ' steps OK'; }
-    else { bs.className = 'err'; bs.textContent = 'BOOT FAILED: ' + msg; }
-  }
-};
-window.onerror = function(msg, src, line, col) {
-  window.__boot('JS ERROR: ' + msg + ' @' + line + ':' + col, false);
-  return true;
-};
-var dummies = ['DS_start','DS_resume','DS_repro','DS_minimize','DS_reset',
-               'DS_selftest','DS_features','DS_history','DS_export','DS_import'];
-for (var di = 0; di < dummies.length; di++) {
-  (function(name) {
-    if (typeof window[name] !== 'function') {
-      window[name] = function() {
-        window.__boot('button ' + name + ' - script did not load', false);
-      };
-    }
-  })(dummies[di]);
-}
-window.__boot('script 1 - bootstrap', true);
-</script>
+<pre id="mini-log"></pre>
 
 <!-- ============================================================ -->
-<!-- SCRIPT 2 - FEATURE DETECTION                                 -->
+<!-- SCRIPT 1 - BOOTSTRAP                                         -->
 <!-- ============================================================ -->
 <script>
 (function() {
   try {
-    var f = {
+    window.__steps = [
+      { id: 's1', name: 'bootstrap', state: 'wait' },
+      { id: 's2', name: 'detect firmware (hint only)', state: 'wait' },
+      { id: 's3', name: 'load probe batch', state: 'wait' },
+      { id: 's4', name: 'run feature probes', state: 'wait' },
+      { id: 's5', name: 'check prior interruption', state: 'wait' },
+      { id: 's6', name: 'build primitive', state: 'wait' },
+      { id: 's7', name: 'load GoldHEN', state: 'wait' }
+    ];
+    window.__diag = [];
+    window.__boot = function(msg, ok) {
+      window.__diag.push((ok ? '[OK] ' : '[FAIL] ') + msg);
+      var el = document.getElementById('diag');
+      if (el) el.textContent = window.__diag.join('\n');
+    };
+    window.onerror = function(msg, src, line, col) {
+      window.__boot('JS ERROR: ' + msg + ' @' + line + ':' + col, false);
+      var eb = document.getElementById('err');
+      if (eb) { eb.style.display = 'block'; eb.textContent = 'JS ERROR: ' + msg + ' @' + line + ':' + col; }
+      return true;
+    };
+    window.__boot('script 1 - bootstrap', true);
+  } catch (e) {
+    var eb = document.getElementById('err');
+    if (eb) { eb.style.display = 'block'; eb.textContent = 'BOOT 1: ' + e.message; }
+  }
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- SCRIPT 2 - HARNESS                                           -->
+<!-- ============================================================ -->
+<script>
+(function() {
+  try {
+    var MARKER_KEY = 'ps4_entry_v11_marker';
+    var TIMEOUT_MS = 1200;
+
+    var OUT = {
+      COMPLETED:'completed', JS_ERROR:'js_error', TIMEOUT:'timeout', SKIPPED:'skipped'
+    };
+
+    var F = {
       Promise: typeof Promise !== 'undefined',
       Proxy: typeof Proxy !== 'undefined',
       WebAssembly: typeof WebAssembly !== 'undefined',
       structuredClone: typeof structuredClone !== 'undefined',
       SharedArrayBuffer: typeof SharedArrayBuffer !== 'undefined',
       localStorage: false,
-      re_unicode: false,
-      re_lookbehind: false,
-      re_sticky: false
+      Map: typeof Map !== 'undefined',
+      Set: typeof Set !== 'undefined',
+      Symbol: typeof Symbol !== 'undefined'
     };
-    try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); f.localStorage = true; } catch (e) {}
-    try { new RegExp('a', 'u'); f.re_unicode = true; } catch (e) {}
-    try { new RegExp('(?<=a)b'); f.re_lookbehind = true; } catch (e) {}
-    try { new RegExp('a', 'y'); f.re_sticky = true; } catch (e) {}
-
-    window.DS_FEATURES = f;
-
-    var keys = ['Promise','Proxy','WebAssembly','structuredClone','SharedArrayBuffer','localStorage','re_unicode','re_lookbehind','re_sticky'];
-    var html = '';
-    for (var i = 0; i < keys.length; i++) {
-      var k = keys[i];
-      var cls = f[k] ? 'f-ok' : 'f-no';
-      html += '<span class="' + cls + '">' + k + ':' + (f[k] ? 'Y' : 'N') + '</span>';
-    }
-    var el = document.getElementById('features');
-    if (el) el.innerHTML = html;
-
-    window.__boot('script 2 - features detected', true);
-  } catch (e) {
-    window.__boot('script 2 - THREW: ' + (e.message || e), false);
-  }
-})();
-</script>
-
-<!-- ============================================================ -->
-<!-- SCRIPT 3 - CORE HELPERS + STATE + TESTS                      -->
-<!-- ============================================================ -->
-<script>
-(function() {
-  try {
-    var STORAGE_KEY = 'ps4_web_entry_v9';
-    var HISTORY_MAX = 5;
-
-    var OUT = {
-      PENDING:'pending', RUNNING:'running', COMPLETED:'completed',
-      JS_ERROR:'js_error', TIMEOUT:'timeout', INTERRUPTED:'interrupted',
-      SKIPPED:'skipped'
-    };
+    try { localStorage.setItem('_t','1'); localStorage.removeItem('_t'); F.localStorage = true; } catch (e) {}
 
     function $(id) { return document.getElementById(id); }
-    function nowMs() { return (new Date()).getTime(); }
-    function rep(s, n) { var o = ''; for (var i = 0; i < n; i++) o += s; return o; }
-    function safeRe(p, fl) { try { return new RegExp(p, fl || ''); } catch (e) { return null; } }
+    function now() { return (new Date()).getTime(); }
     function txt(el, s) { if (el) el.textContent = s; }
-    function clear(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
 
     function log(msg) {
       var d = new Date();
-      function pad(n) { return n < 10 ? '0' + n : '' + n; }
-      var ts = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
-      var el = $('log');
+      function p(n) { return n < 10 ? '0' + n : '' + n; }
+      var ts = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      var el = $('mini-log');
       if (el) el.textContent = '[' + ts + '] ' + msg + '\n' + el.textContent;
+    }
+
+    function setStep(id, state, detail) {
+      for (var i = 0; i < window.__steps.length; i++) {
+        if (window.__steps[i].id === id) {
+          window.__steps[i].state = state;
+          window.__steps[i].detail = detail || '';
+          break;
+        }
+      }
+      renderSteps();
+    }
+
+    // textContent-based step renderer — no innerHTML
+    function renderSteps() {
+      var el = $('chain');
+      if (!el) return;
+      while (el.firstChild) el.removeChild(el.firstChild);
+      for (var i = 0; i < window.__steps.length; i++) {
+        var s = window.__steps[i];
+        var icon = s.state === 'ok' ? 'OK' :
+                   s.state === 'run' ? '>>' :
+                   s.state === 'fail' ? 'X' :
+                   s.state === 'skip' ? '-' : ' ';
+        var cls = s.state === 'ok' ? 'ok' :
+                  s.state === 'run' ? 'run' :
+                  s.state === 'fail' ? 'fail' :
+                  s.state === 'skip' ? 'skip' : 'wait';
+        var div = document.createElement('div');
+        div.className = 'step ' + cls;
+        var ic = document.createElement('span');
+        ic.className = 'icon';
+        ic.textContent = icon;
+        div.appendChild(ic);
+        div.appendChild(document.createTextNode((i + 1) + '. ' + s.name));
+        if (s.detail) {
+          var d = document.createElement('div');
+          d.className = 'detail';
+          d.textContent = s.detail;
+          div.appendChild(d);
+        }
+        el.appendChild(div);
+      }
     }
 
     function prog(p) {
@@ -203,210 +214,175 @@ window.__boot('script 1 - bootstrap', true);
       if (el) el.style.width = (p * 100).toFixed(1) + '%';
     }
 
-    function panel(kind, title, lines) {
-      var box = $('box');
-      if (!box) return;
-      clear(box);
-      var p = document.createElement('div');
-      p.style.background = kind === 'ok' ? '#0a1a0a' : '#1a1a0a';
-      p.style.color = kind === 'ok' ? '#8f8' : '#fb0';
-      p.style.borderLeft = '3px solid ' + (kind === 'ok' ? '#0f0' : '#fb0');
-      p.style.padding = '8px 10px';
-      p.style.margin = '6px 0';
-      p.style.fontSize = '11px';
-      var t = document.createElement('b');
-      t.textContent = title;
-      p.appendChild(t);
-      for (var i = 0; i < lines.length; i++) {
-        p.appendChild(document.createElement('br'));
-        p.appendChild(document.createTextNode(lines[i]));
-      }
-      box.appendChild(p);
-    }
-
-    var FEATURES = window.DS_FEATURES || {};
-    var STORAGE_OK = !!FEATURES.localStorage;
-
-    function freshState() {
-      return { v: 9, runId: null, startedAt: null, total: 0,
-               tests: [], history: [], lastNotif: null };
-    }
-
-    function loadState() {
-      if (!STORAGE_OK) return freshState();
+    // ── marker discipline ───────────────────────────────────
+    // running -> before a probe runs. if tab dies -> this stays.
+    // idle    -> after probe completes. proves tab survived.
+    // on reload: if marker.phase === 'running' -> prior interrupt.
+    function markerWrite(phase, payload) {
+      if (!F.localStorage) return;
       try {
-        var raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return freshState();
-        var obj = JSON.parse(raw);
-        if (!obj || obj.v !== 9) return freshState();
-        if (!obj.tests) obj.tests = [];
-        if (!obj.history) obj.history = [];
-        return obj;
-      } catch (e) { return freshState(); }
+        var obj = payload || {};
+        obj.phase = phase;
+        obj.ts = now();
+        localStorage.setItem(MARKER_KEY, JSON.stringify(obj));
+      } catch (e) {}
+    }
+    function markerRead() {
+      if (!F.localStorage) return null;
+      try {
+        var raw = localStorage.getItem(MARKER_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+    function markerClear() {
+      if (!F.localStorage) return;
+      try { localStorage.removeItem(MARKER_KEY); } catch (e) {}
     }
 
-    function saveState(s) {
-      if (!STORAGE_OK) return;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
-    }
+    // ── SAFE probes — bounded, no catastrophic backtracking ─
+    // Every probe must finish in < 100ms on any hardware.
+    // No (a+)+$ style patterns. No 100k loops. No unbounded recursion.
+    function probes() {
+      var P = [];
 
-    function clearState() {
-      if (!STORAGE_OK) return;
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-    }
+      P.push({ id: 'p_string_ops', src: function() {
+        var s = 'abc'.repeat ? 'abc'.repeat(100) : (function(){ var o=''; for(var i=0;i<100;i++) o+='abc'; return o; })();
+        return s.length;
+      }});
 
-    function newRunId() {
-      return 'r' + nowMs().toString(36) + Math.random().toString(36).slice(2, 6);
-    }
+      P.push({ id: 'p_regex_simple', src: function() {
+        return /^[a-z]+$/.test('hello');
+      }});
 
-    function surfaceOf(id) {
-      if (id.indexOf('re_') === 0) return 'regex-jit';
-      if (id.indexOf('ta_') === 0) return 'typed-array';
-      if (id.indexOf('wasm_') === 0) return 'wasm-validator';
-      if (id.indexOf('promise_') === 0) return 'promise-microtask';
-      if (id.indexOf('proxy_') === 0) return 'proxy-reflect';
-      if (id.indexOf('clone_') === 0) return 'structured-clone';
-      if (id.indexOf('object_') === 0) return 'object-graph';
-      if (id.indexOf('json_') === 0) return 'json-parser';
-      if (id.indexOf('func_') === 0) return 'function-engine';
-      if (id.indexOf('self_') === 0) return 'self-test';
-      return 'other';
-    }
+      P.push({ id: 'p_regex_alternation', src: function() {
+        return /(a|b|c)+/.test('abcabcabc');
+      }});
 
-    function tests() {
-      var T = [];
-      T.push({ id:'re_backtrack_paren', src:function() { return /(a+)+$/.test(rep('a', 40) + 'b'); } });
-      T.push({ id:'re_backtrack_class', src:function() { return /(x+x+)+y/.test(rep('x', 200)); } });
-      T.push({ id:'re_quant_huge', src:function() { var r = safeRe('a{1000000}'); return r ? r.test(rep('a', 10)) : null; } });
-      T.push({ id:'re_quant_big', src:function() { var r = safeRe('(a|b){50000}c'); return r ? r.test(rep('a', 60000)) : null; } });
-      T.push({ id:'re_lookahead', src:function() { var r = safeRe('(?=(a+))a*b\\1'); return r ? r.test(rep('a', 100)) : null; } });
-      T.push({ id:'re_charclass', src:function() { var r = safeRe('[\\u0000-\\uffff]{100000}'); return r ? r.test(rep('a', 100000)) : null; } });
-      T.push({ id:'re_split_big', src:function() { return rep('a', 100000).split(/(a)/); } });
-      T.push({ id:'re_replace_fn', src:function() { return rep('a', 50000).replace(/a/g, function(m) { return m + m; }); } });
+      P.push({ id: 'p_json_small', src: function() {
+        var r = JSON.parse('{"a":1,"b":[2,3]}');
+        return r.a + r.b.length;
+      }});
 
-      T.push({ id:'ta_rebind', src:function() {
-        var b = new ArrayBuffer(4096); var v = new Uint8Array(b);
-        for (var i = 0; i < 50; i++) v = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
-        return v.length;
-      } });
-      T.push({ id:'ta_subarray', src:function() {
-        return new Uint8Array(new ArrayBuffer(1048576)).subarray(0, 524288);
-      } });
-      T.push({ id:'ta_detach', prereq:function() { return !!FEATURES.structuredClone; }, src:function() {
-        var b = new ArrayBuffer(65536); var v = new Uint8Array(b);
-        try { structuredClone(b, { transfer:[b] }); } catch (e) {}
-        return v[0];
-      } });
+      P.push({ id: 'p_array_ops', src: function() {
+        var a = [3,1,2];
+        a.sort();
+        return a.join(',');
+      }});
 
-      T.push({ id:'wasm_magic', prereq:function() { return !!FEATURES.WebAssembly; }, src:function() {
-        return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0,0])).catch(function() {});
-      } });
-      T.push({ id:'wasm_section', prereq:function() { return !!FEATURES.WebAssembly; }, src:function() {
-        return WebAssembly.compile(new Uint8Array([
-          0,97,115,109,1,0,0,0, 1,4,1,0x60,0,0, 10,0xFF,0xFF,0xFF,0xFF,0x0F
-        ])).catch(function() {});
-      } });
-
-      T.push({ id:'promise_chain', prereq:function() { return !!FEATURES.Promise; }, src:function() {
-        var p = Promise.resolve(0);
-        for (var i = 0; i < 100000; i++) p = p.then(function(x) { return x + 1; });
-        return p;
-      } });
-
-      T.push({ id:'proxy_revoke', prereq:function() { return !!FEATURES.Proxy; }, src:function() {
-        var r = Proxy.revocable({}, {}); r.revoke();
-        try { Object.keys(r.proxy); } catch (e) {}
-      } });
-
-      T.push({ id:'object_freeze', src:function() {
-        var o = { x: 1 };
-        for (var i = 0; i < 100; i++) o = Object.freeze(Object.create(o));
+      P.push({ id: 'p_object_freeze', src: function() {
+        var o = Object.freeze({ x: 1 });
         return o.x;
-      } });
+      }});
 
-      T.push({ id:'json_deep', src:function() {
-        var s = rep('[', 5000) + rep(']', 5000);
-        try { JSON.parse(s); } catch (e) {}
-      } });
+      P.push({ id: 'p_typed_array', src: function() {
+        var b = new ArrayBuffer(256);
+        var v = new Uint8Array(b);
+        for (var i = 0; i < 256; i++) v[i] = i & 0xff;
+        return v[128];
+      }});
 
-      T.push({ id:'func_new', src:function() {
-        var f = function() {};
-        for (var i = 0; i < 50; i++) f = new Function('return ' + f.toString());
-        return f();
-      } });
+      P.push({ id: 'p_dataview', src: function() {
+        var b = new ArrayBuffer(16);
+        var dv = new DataView(b);
+        dv.setUint32(0, 0x12345678);
+        return dv.getUint32(0);
+      }});
 
-      return T;
+      P.push({ id: 'p_typed_subarray', src: function() {
+        var a = new Uint8Array([1,2,3,4,5,6,7,8]);
+        return a.subarray(2, 6).length;
+      }});
+
+      P.push({ id: 'p_typed_rebind', src: function() {
+        var a = new Uint8Array(new ArrayBuffer(64));
+        var b = new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
+        return b.length;
+      }});
+
+      P.push({ id: 'p_func_ctor', src: function() {
+        var f = new Function('a', 'b', 'return a + b');
+        return f(1, 2);
+      }});
+
+      P.push({ id: 'p_function_tostring', src: function() {
+        var f = function() { return 1; };
+        return f.toString().length;
+      }});
+
+      P.push({ id: 'p_date', src: function() {
+        return (new Date()).getFullYear() > 2000;
+      }});
+
+      P.push({ id: 'p_encode_uri', src: function() {
+        return encodeURIComponent('hello world').length;
+      }});
+
+      P.push({ id: 'p_promise_basic', prereq: function() { return F.Promise; }, src: function() {
+        return Promise.resolve(42);
+      }});
+
+      P.push({ id: 'p_promise_then', prereq: function() { return F.Promise; }, src: function() {
+        return Promise.resolve(1).then(function(x) { return x + 1; });
+      }});
+
+      P.push({ id: 'p_proxy_basic', prereq: function() { return F.Proxy; }, src: function() {
+        var p = new Proxy({ a: 1 }, { get: function(t, k) { return t[k]; } });
+        return p.a;
+      }});
+
+      P.push({ id: 'p_proxy_revoke', prereq: function() { return F.Proxy; }, src: function() {
+        var r = Proxy.revocable({}, {});
+        r.revoke();
+        try { Object.keys(r.proxy); } catch (e) {}
+        return 0;
+      }});
+
+      P.push({ id: 'p_wasm_invalid', prereq: function() { return F.WebAssembly; }, src: function() {
+        return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0,0])).catch(function() {});
+      }});
+
+      P.push({ id: 'p_wasm_empty', prereq: function() { return F.WebAssembly; }, src: function() {
+        return WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0])).catch(function() {});
+      }});
+
+      P.push({ id: 'p_structured_clone', prereq: function() { return F.structuredClone; }, src: function() {
+        return structuredClone({ a: 1, b: [2, 3] }).a;
+      }});
+
+      P.push({ id: 'p_shared_buffer', prereq: function() { return F.SharedArrayBuffer; }, src: function() {
+        var b = new SharedArrayBuffer(64);
+        return new Uint8Array(b).length;
+      }});
+
+      P.push({ id: 'p_map_basic', prereq: function() { return F.Map; }, src: function() {
+        var m = new Map(); m.set('a', 1); return m.get('a');
+      }});
+
+      P.push({ id: 'p_set_basic', prereq: function() { return F.Set; }, src: function() {
+        var s = new Set([1, 2, 3]); return s.size;
+      }});
+
+      return P;
     }
 
-    window.DS_INTERNAL = {
-      STORAGE_KEY: STORAGE_KEY,
-      HISTORY_MAX: HISTORY_MAX,
-      OUT: OUT,
-      $: $, nowMs: nowMs, rep: rep, safeRe: safeRe, txt: txt, clear: clear,
-      log: log, prog: prog, panel: panel,
-      FEATURES: FEATURES, STORAGE_OK: STORAGE_OK,
-      freshState: freshState, loadState: loadState,
-      saveState: saveState, clearState: clearState,
-      newRunId: newRunId, surfaceOf: surfaceOf, tests: tests
-    };
-
-    window.__boot('script 3 - core+state+tests', true);
-  } catch (e) {
-    window.__boot('script 3 - THREW: ' + (e.message || e), false);
-  }
-})();
-</script>
-
-<!-- ============================================================ -->
-<!-- SCRIPT 4 - RUNNER                                            -->
-<!-- ============================================================ -->
-<script>
-(function() {
-  try {
-    var I = window.DS_INTERNAL;
-    if (!I) { window.__boot('script 4 - DS_INTERNAL missing', false); return; }
-
-    var OUT = I.OUT;
-    var $ = I.$;
-    var log = I.log;
-    var txt = I.txt;
-    var clear = I.clear;
-    var prog = I.prog;
-    var panel = I.panel;
-    var surfaceOf = I.surfaceOf;
-    var tests = I.tests;
-    var loadState = I.loadState;
-    var saveState = I.saveState;
-    var clearState = I.clearState;
-    var freshState = I.freshState;
-    var newRunId = I.newRunId;
-    var nowMs = I.nowMs;
-
-    var TIMEOUT_MS = 1500;
-    var running = false;
-    var CURRENT_ID = null;
-
-    function isStale(id) { return id !== CURRENT_ID; }
-
-    function executeTest(src, tms, cb) {
-      var started = nowMs();
+    // ── run a probe with a bounded timeout ──────────────────
+    // sync probe: timer cannot fire while it runs — that's why
+    // every probe above is bounded. timer only guards async ones.
+    function runOne(src, cb) {
+      var started = now();
       var done = false;
-      function finish(status, error) {
+      function finish(st, err) {
         if (done) return;
         done = true;
-        var now = nowMs();
-        cb({
-          status: status, startedAt: started, finishedAt: now,
-          elapsedMs: now - started,
-          error: error ? String((error && error.message) || error).slice(0, 300) : null
-        });
+        cb({ status: st, ms: now() - started,
+             err: err ? String((err && err.message) || err).slice(0, 120) : null });
       }
-      var timer = setTimeout(function() { finish(OUT.TIMEOUT, null); }, tms);
-      var res;
-      try { res = src(); }
+      var timer = setTimeout(function() { finish(OUT.TIMEOUT, null); }, TIMEOUT_MS);
+      var r;
+      try { r = src(); }
       catch (e) { clearTimeout(timer); finish(OUT.JS_ERROR, e); return; }
-      if (res && typeof res.then === 'function') {
-        res.then(
+      if (r && typeof r.then === 'function') {
+        r.then(
           function() { clearTimeout(timer); finish(OUT.COMPLETED, null); },
           function(e) { clearTimeout(timer); finish(OUT.JS_ERROR, e); }
         );
@@ -416,113 +392,148 @@ window.__boot('script 1 - bootstrap', true);
       }
     }
 
-    function saveRecord(rid, rec) {
-      if (isStale(rid)) return;
-      var s = loadState();
-      if (s.runId !== rid) return;
-      s.tests.push(rec);
-      saveState(s);
+    // textContent-only result panel — no innerHTML
+    function showResult(kind, title, lines) {
+      var el = $('result');
+      if (!el) return;
+      el.style.display = 'block';
+      el.className = kind;
+      while (el.firstChild) el.removeChild(el.firstChild);
+      var b = document.createElement('b');
+      b.textContent = title;
+      el.appendChild(b);
+      for (var i = 0; i < lines.length; i++) {
+        el.appendChild(document.createElement('br'));
+        el.appendChild(document.createTextNode(lines[i]));
+      }
     }
 
-    function summarize(run) {
-      var c = { completed:0, js_error:0, timeout:0, interrupted:0, skipped:0 };
-      for (var i = 0; i < (run.tests || []).length; i++) {
-        var st = run.tests[i].status;
-        if (c[st] !== undefined) c[st]++;
-      }
-      var cand = null;
-      for (var j = 0; j < (run.tests || []).length; j++) {
-        if (run.tests[j].status === OUT.INTERRUPTED) { cand = run.tests[j]; break; }
-      }
-      return {
-        runId: run.runId, startedAt: run.startedAt, total: run.total,
-        counts: c,
-        candidateId: cand ? cand.id : null,
-        candidateSurface: cand ? cand.surface : null
-      };
-    }
-
-    function run(startIdx, opts) {
-      if (running) { log('busy'); return; }
-      opts = opts || {};
-      var resume = !!opts.resume;
-      var rid = resume ? loadState().runId : newRunId();
-      if (!rid) { log('no runId'); return; }
-
-      CURRENT_ID = rid;
-      running = true;
-
-      var list = tests();
-      var start = Math.max(0, Math.min(list.length, typeof startIdx === 'number' ? startIdx : 0));
-
-      var state;
-      if (resume) {
-        state = loadState();
+    window.DS_toggleDiag = function() {
+      var d = $('diag');
+      var b = $('diag-toggle');
+      if (!d || !b) return;
+      if (d.style.display === 'block') {
+        d.style.display = 'none';
+        b.textContent = 'show diagnostics';
       } else {
-        state = freshState();
-        var prev = loadState();
-        if (prev.tests && prev.tests.length > 0) {
-          var ph = prev.history || [];
-          var dup = false;
-          for (var k = 0; k < ph.length; k++) if (ph[k].runId === prev.runId) { dup = true; break; }
-          var nh = [];
-          for (var m = 0; m < ph.length; m++) nh.push(ph[m]);
-          if (!dup) nh.push(summarize(prev));
-          while (nh.length > I.HISTORY_MAX) nh.shift();
-          state.history = nh;
-        }
-        state.runId = rid;
-        state.startedAt = nowMs();
-        state.total = list.length;
+        d.style.display = 'block';
+        b.textContent = 'hide diagnostics';
       }
-      saveState(state);
+    };
 
-      log('run ' + rid + ' ' + (resume ? 'resume' : 'fresh') + ' ' + start + '/' + list.length);
-      txt($('out'), '');
-      clear($('box'));
-      prog(start / list.length);
+    // ── main chain — single button ──────────────────────────
+    window.DS_jailbreak = function() {
+      var btn = $('big-btn');
+      if (!btn || btn.disabled) return;
+      btn.disabled = true;
+      btn.className = 'running';
+      btn.textContent = 'RUNNING...';
 
-      function next(i) {
-        if (isStale(rid)) { log('invalidated'); running = false; return; }
-        if (i >= list.length) {
-          var s2 = loadState();
-          s2.total = list.length;
-          saveState(s2);
-          txt($('id'), '-');
-          txt($('stat'), 'run complete');
-          txt($('out'), '');
-          prog(1);
-          log('run ' + rid + ' complete');
-          running = false;
+      $('result').style.display = 'none';
+      $('err').style.display = 'none';
+
+      for (var i = 0; i < window.__steps.length; i++) window.__steps[i].state = 'wait';
+      renderSteps();
+
+      // ── STEP 1: bootstrap ────────────────────────────────
+      setStep('s1', 'ok', 'harness loaded');
+      log('probe chain start');
+
+      // ── STEP 2: firmware hint (NOT verification) ─────────
+      setStep('s2', 'run');
+      var ua = navigator.userAgent || '';
+      var m = ua.match(/PlayStation 4\/(\d+\.\d+)/);
+      var fwHint = m ? m[1] : 'unknown';
+      setStep('s2', 'ok', 'UA hint: ' + fwHint + ' (not verified)');
+      log('UA hint: ' + fwHint);
+
+      // ── STEP 3: load probe batch ─────────────────────────
+      setStep('s3', 'run');
+      var list = probes();
+      setStep('s3', 'ok', list.length + ' probes loaded');
+
+      // ── STEP 4: run probes, marker before/after each ─────
+      setStep('s4', 'run');
+      markerClear();
+
+      var idx = 0;
+      var counts = { completed: 0, js_error: 0, timeout: 0, skipped: 0 };
+
+      function nextProbe() {
+        if (idx >= list.length) {
+          setStep('s4', 'ok',
+            'completed=' + counts.completed +
+            ' js_error=' + counts.js_error +
+            ' timeout=' + counts.timeout +
+            ' skipped=' + counts.skipped);
+          markerWrite('idle', { last: 'all-done', counts: counts });
+          stepCheck();
           return;
         }
-        var test = list[i];
+        var t = list[idx];
+        txt($('id'), t.id);
+        txt($('stat'), 'probe ' + (idx + 1) + '/' + list.length);
+        prog(idx / list.length);
 
-        if (typeof test.prereq === 'function') {
-          var ok = false;
-          try { ok = !!test.prereq(); } catch (e) { ok = false; }
-          if (!ok) {
-            saveRecord(rid, {
-              runId: rid, id: test.id, index: i, surface: surfaceOf(test.id),
-              status: OUT.SKIPPED, startedAt: nowMs(), finishedAt: nowMs(),
-              elapsedMs: 0, error: 'prereq failed'
-            });
-            txt($('id'), test.id);
-            txt($('stat'), 'skipped ' + (i + 1) + '/' + list.length);
-            txt($('out'), '-> skipped');
-            $('out').className = 'o-skipped';
-            log(test.id + ' skipped');
-            prog((i + 1) / list.length);
-            setTimeout(function() { next(i + 1); }, 10);
-            return;
-          }
+        if (t.prereq && !t.prereq()) {
+          counts.skipped++;
+          txt($('out'), '-> skipped');
+          $('out').className = 'o-skipped';
+          idx++;
+          setTimeout(nextProbe, 5);
+          return;
         }
 
-        saveRecord(rid, {
-          runId: rid, id: test.id, index: i, surface: surfaceOf(test.id),
-          status: OUT.RUNNING, startedAt: nowMs(),
-          finishedAt: null, elapsedMs: null, error: null
-        });
+        // write marker: phase='running' before probe
+        // if tab dies now → this stays → detected on reload
+        markerWrite('running', { id: t.id, idx: idx, total: list.length });
 
-        txt($('id'), test.id);
-     
+        runOne(t.src, function(r) {
+          if (r.status === OUT.COMPLETED) counts.completed++;
+          else if (r.status === OUT.JS_ERROR) counts.js_error++;
+          else if (r.status === OUT.TIMEOUT) counts.timeout++;
+
+          txt($('out'), '-> ' + r.status + ' (' + r.ms + 'ms)');
+          $('out').className = 'o-' + r.status;
+
+          // write marker: phase='idle' after probe completes
+          // proves tab survived this probe
+          markerWrite('idle', { last: t.id, idx: idx, counts: counts });
+
+          idx++;
+          setTimeout(nextProbe, 5);
+        });
+      }
+
+      function stepCheck() {
+        // ── STEP 5: check prior interruption ────────────────
+        setStep('s5', 'run');
+        var mk = markerRead();
+        if (mk && mk.phase === 'running') {
+          // should not happen here (we just set idle) — but defensive
+          setStep('s5', 'fail', 'inconsistent marker state');
+        } else {
+          setStep('s5', 'ok', 'all probes completed — no interruption during this run');
+        }
+
+        // ── STEP 6: build primitive ─────────────────────────
+        setStep('s6', 'fail', 'no crash detected — nothing to build a primitive from');
+        setStep('s7', 'fail', 'no primitive — GoldHEN cannot load');
+
+        showResult('fail', 'NO INTERRUPTION DETECTED',
+          ['All ' + list.length + ' probes completed without the tab dying.',
+           '',
+           'This does NOT prove the firmware is unexploitable —',
+           'it only means these bounded feature probes did not crash the browser.',
+           '',
+           'Counts: completed=' + counts.completed +
+             ' js_error=' + counts.js_error +
+             ' timeout=' + counts.timeout +
+             ' skipped=' + counts.skipped,
+           '',
+           'Next steps:',
+           '  - Larger / slower media-parser probes (need USB)',
+           '  - WebAssembly deeper probes (only on WebKit versions that support it)',
+           '  - Wait for public 14.05 chain',
+           '',
+           'A probe completion is NOT a v
